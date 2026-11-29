@@ -1,0 +1,346 @@
+{
+  "total_samples": 4300,
+  "train_samples": 3440,
+  "test_samples": 860,
+  "sources": [
+    "kaggle",
+    "temporal",
+    "unified"
+  ],
+  "features": [
+    "rainfall_mm",
+    "slope_angle_deg",
+    "soil_saturation",
+    "vegetation_cover",
+    "earthquake_activity"
+  ],
+  "static_features": [
+    "rainfall_mm",
+    "slope_angle_deg",
+    "soil_saturation",
+    "vegetation_cover",
+    "earthquake_activity",
+    "rainfall_7d_sum",
+    "rainfall_trend",
+    "soil_moisture_trend",
+    "temp_spike_c",
+    "earthquake_7d_count",
+    "soil_moisture_deep",
+    "ndvi",
+    "elevation_m",
+    "relief_m",
+    "s1_vv_db",
+    "s1_vh_db",
+    "s1_available"
+  ],
+  "class_balance": {
+    "train_positive": 1720,
+    "train_negative": 1720,
+    "test_positive": 430,
+    "test_negative": 430
+  },
+  "member_metrics": {
+    "pinn": {
+      "accuracy": 0.963953488372093,
+      "precision": 0.9830508474576272,
+      "recall": 0.9441860465116279,
+      "f1": 0.963226571767497,
+      "auc": 0.9972417522985397,
+      "n": 860
+    },
+    "cnn": {
+      "accuracy": 0.9674418604651163,
+      "precision": 0.9652777777777778,
+      "recall": 0.9697674418604652,
+      "f1": 0.9675174013921114,
+      "auc": 0.9972687939426718,
+      "n": 860
+    },
+    "rnn": {
+      "accuracy": 0.9569767441860465,
+      "precision": 1.0,
+      "recall": 0.913953488372093,
+      "f1": 0.9550425273390036,
+      "auc": 0.9961384532179557,
+      "n": 860
+    },
+    "cnn2d": {
+      "accuracy": 0.6956521739130435,
+      "precision": 0.7777777777777778,
+      "recall": 0.5833333333333334,
+      "f1": 0.6666666666666666,
+      "auc": 0.7954545454545454,
+      "n": 23
+    },
+    "rf": {
+      "accuracy": 0.9546511627906977,
+      "precision": 0.9621749408983451,
+      "recall": 0.9465116279069767,
+      "f1": 0.9542790152403282,
+      "auc": 0.9962898864250946,
+      "confusion_matrix": [
+        [
+          414,
+          16
+        ],
+        [
+          23,
+          407
+        ]
+      ]
+    }
+  },
+  "rf_train_metrics": {
+    "accuracy": 0.9909883720930233,
+    "precision": 0.9929947460595446,
+    "recall": 0.9889534883720931,
+    "f1": 0.9909699970870959,
+    "auc": 0.9997799486208762,
+    "confusion_matrix": [
+      [
+        1708,
+        12
+      ],
+      [
+        19,
+        1701
+      ]
+    ]
+  },
+  "rf_test_metrics": {
+    "accuracy": 0.9546511627906977,
+    "precision": 0.9621749408983451,
+    "recall": 0.9465116279069767,
+    "f1": 0.9542790152403282,
+    "auc": 0.9962898864250946,
+    "confusion_matrix": [
+      [
+        414,
+        16
+      ],
+      [
+        23,
+        407
+      ]
+    ]
+  },
+  "temporal_attention_metrics": {
+    "accuracy": 0.6,
+    "precision": 0.6,
+    "recall": 0.6,
+    "f1": 0.6,
+    "auc": 0.6333333333333334,
+    "n": 60,
+    "n_train": 240,
+    "n_test": 60,
+    "mean_attention_by_day": [
+      0.1389552801847458,
+      0.13114529848098755,
+      0.1410079300403595,
+      0.14832378923892975,
+      0.15447305142879486,
+      0.14610685408115387,
+      0.1399877816438675
+    ],
+    "window": [
+      7,
+      5
+    ]
+  },
+  "forecast_metrics": {
+    "overall": {
+      "accuracy": 0.8666666666666667,
+      "precision": 0.8642384105960265,
+      "recall": 0.87,
+      "f1": 0.867109634551495,
+      "auc": 0.9181666666666667,
+      "n": 600
+    },
+    "per_lead": {
+      "0": {
+        "accuracy": 0.87,
+        "precision": 0.8775510204081632,
+        "recall": 0.86,
+        "f1": 0.8686868686868687,
+        "auc": 0.9583999999999999,
+        "n": 100
+      },
+      "1": {
+        "accuracy": 0.94,
+        "precision": 0.9074074074074074,
+        "recall": 0.98,
+        "f1": 0.9423076923076923,
+        "auc": 0.9359999999999999,
+        "n": 100
+      },
+      "2": {
+        "accuracy": 0.9,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9,
+        "auc": 0.9604,
+        "n": 100
+      },
+      "3": {
+        "accuracy": 0.95,
+        "precision": 0.9411764705882353,
+        "recall": 0.96,
+        "f1": 0.9504950495049505,
+        "auc": 0.9667999999999999,
+        "n": 100
+      },
+      "5": {
+        "accuracy": 0.84,
+        "precision": 0.8269230769230769,
+        "recall": 0.86,
+        "f1": 0.8431372549019608,
+        "auc": 0.9208,
+        "n": 100
+      },
+      "7": {
+        "accuracy": 0.7,
+        "precision": 0.717391304347826,
+        "recall": 0.66,
+        "f1": 0.6875,
+        "auc": 0.72,
+        "n": 100
+      }
+    },
+    "n_train": 2400,
+    "n_test": 600,
+    "leads": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7
+    ],
+    "window": [
+      7,
+      5
+    ],
+    "max_lead": 7
+  },
+  "rf_test_accuracy": 0.9546511627906977,
+  "training_date": "2026-11-10T13:56:15.065986+00:00",
+  "note": "Schema 6: tabular members use the 5 snapshot inputs every source has for real; the attention members use all 17 \u2014 rainfall, soil moisture (surface + root zone), seismicity, temporal precursors, temperature, MODIS vegetation, DEM terrain and Sentinel-1 backscatter. Missing real values are filled from recorded training medians (tabular_impute / static_impute in model.pkg).",
+  "tabular_impute": {
+    "rainfall_mm": 11.2,
+    "slope_angle_deg": 17.380000000000003,
+    "soil_saturation": 0.9489,
+    "vegetation_cover": 0.7906500000000001,
+    "earthquake_activity": 1.5
+  },
+  "static_impute": {
+    "rainfall_mm": 11.200000762939453,
+    "slope_angle_deg": 17.380001068115234,
+    "soil_saturation": 0.9488999843597412,
+    "vegetation_cover": 0.7906500101089478,
+    "earthquake_activity": 1.5,
+    "rainfall_7d_sum": 102.25,
+    "rainfall_trend": 0.22679999470710754,
+    "soil_moisture_trend": 0.0010000000474974513,
+    "temp_spike_c": 1.5700000524520874,
+    "earthquake_7d_count": 0.0,
+    "soil_moisture_deep": 0.42800000309944153,
+    "ndvi": 0.6929999589920044,
+    "elevation_m": 800.5,
+    "relief_m": 359.0,
+    "s1_vv_db": -5.922999858856201,
+    "s1_vh_db": -12.303999900817871,
+    "s1_available": 0.0
+  },
+  "tabular_bounds": {
+    "rainfall_mm": [
+      0.0,
+      299.919102159
+    ],
+    "slope_angle_deg": [
+      0.65,
+      59.9667324336
+    ],
+    "soil_saturation": [
+      0.000652,
+      1.0
+    ],
+    "vegetation_cover": [
+      0.0069,
+      1.0
+    ],
+    "earthquake_activity": [
+      0.0016,
+      6.9
+    ]
+  },
+  "static_bounds": {
+    "rainfall_mm": [
+      0.0,
+      234.10000610351562
+    ],
+    "slope_angle_deg": [
+      0.4099999964237213,
+      47.970001220703125
+    ],
+    "soil_saturation": [
+      0.26600000262260437,
+      1.0
+    ],
+    "vegetation_cover": [
+      0.006899999920278788,
+      1.0
+    ],
+    "earthquake_activity": [
+      1.5,
+      6.900000095367432
+    ],
+    "rainfall_7d_sum": [
+      0.0,
+      906.2999877929688
+    ],
+    "rainfall_trend": [
+      -29.07859992980957,
+      30.149999618530273
+    ],
+    "soil_moisture_trend": [
+      -0.27000001072883606,
+      0.27000001072883606
+    ],
+    "temp_spike_c": [
+      0.23999999463558197,
+      6.340000152587891
+    ],
+    "earthquake_7d_count": [
+      0.0,
+      6.0
+    ],
+    "soil_moisture_deep": [
+      0.16899999976158142,
+      0.5170000195503235
+    ],
+    "ndvi": [
+      0.10520000010728836,
+      0.9405999779701233
+    ],
+    "elevation_m": [
+      9.0,
+      4439.0
+    ],
+    "relief_m": [
+      6.0,
+      1387.0
+    ],
+    "s1_vv_db": [
+      -10.41100025177002,
+      -3.9790000915527344
+    ],
+    "s1_vh_db": [
+      -17.076000213623047,
+      -10.680999755859375
+    ],
+    "s1_available": [
+      0.0,
+      1.0
+    ]
+  }
+}

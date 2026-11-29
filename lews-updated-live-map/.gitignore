@@ -23,12 +23,10 @@ npm-debug.log*
 yarn-error.log*
 
 # ---- Generated data ---------------------------------------------------------
-# The current model packages (model.pkg, glc_fatality.pkg, regional_forecast.pkg)
-# and metrics.json are committed so a fresh clone runs; older backups stay local.
-backend/data/models/*.pre-*.pkg
-backend/data/models/*backup*.pkg
-backend/data/models/*.pre-*.json
-backend/data/models/*backup*.json
+# Every model package in data/models is committed: the three the app loads
+# (model.pkg, glc_fatality.pkg, regional_forecast.pkg) with metrics.json, and
+# the earlier versions (*.pre-*.pkg, *backup*.pkg) with their metrics JSONs, so
+# any version can be restored from the repository.
 # API-fetch caches and the Sentinel-1 image cache are rebuilt on demand
 # (risk_index.db and data/cache/*.db exceed GitHub's 100 MB file limit).
 backend/data/satellite_cache/
