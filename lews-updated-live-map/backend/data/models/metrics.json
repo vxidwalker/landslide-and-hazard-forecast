@@ -1,0 +1,433 @@
+{
+  "total_samples": 2300,
+  "train_samples": 1840,
+  "fit_samples": 1564,
+  "val_samples": 276,
+  "test_samples": 460,
+  "duplicates_removed": 2000,
+  "protocol": "80/20 stratified train/test (seed 42); 15% of train held out as validation for early stopping; test scored once. Duplicates removed on features rounded to 4 dp. Forecast set split by site (all windows of a site on one side).",
+  "sources": [
+    "kaggle",
+    "temporal",
+    "unified"
+  ],
+  "features": [
+    "rainfall_mm",
+    "slope_angle_deg",
+    "soil_saturation",
+    "vegetation_cover",
+    "earthquake_activity"
+  ],
+  "static_features": [
+    "rainfall_mm",
+    "slope_angle_deg",
+    "soil_saturation",
+    "vegetation_cover",
+    "earthquake_activity",
+    "rainfall_7d_sum",
+    "rainfall_trend",
+    "soil_moisture_trend",
+    "temp_spike_c",
+    "earthquake_7d_count",
+    "soil_moisture_deep",
+    "ndvi",
+    "elevation_m",
+    "relief_m",
+    "s1_vv_db",
+    "s1_vh_db",
+    "s1_available"
+  ],
+  "class_balance": {
+    "train_positive": 920,
+    "train_negative": 920,
+    "test_positive": 230,
+    "test_negative": 230
+  },
+  "member_metrics": {
+    "pinn": {
+      "accuracy": 0.9347826086956522,
+      "precision": 0.8875968992248062,
+      "recall": 0.9956521739130435,
+      "f1": 0.9385245901639344,
+      "auc": 0.992835538752363,
+      "n": 460,
+      "best_val_loss": 0.09352,
+      "physics": {
+        "rows_with_fs_below_1": 0.3919,
+        "fs_median": 1.302,
+        "penalty_after_training": 0.00084,
+        "formula": "FS = (c' + (gamma - m*gamma_w) z cos^2(b) tan(phi')) / (gamma z sin(b) cos(b)); L = 0.5 * mean(max(0, 1-FS) * (1-p))",
+        "params": {
+          "c_kpa": 10.0,
+          "phi_deg": 30.0,
+          "gamma": 18.0,
+          "gamma_w": 9.81,
+          "z_m": 3.0,
+          "weight": 0.5
+        }
+      }
+    },
+    "cnn": {
+      "accuracy": 0.9304347826086956,
+      "precision": 0.9230769230769231,
+      "recall": 0.9391304347826087,
+      "f1": 0.9310344827586207,
+      "auc": 0.990359168241966,
+      "n": 460,
+      "best_val_loss": 0.09789
+    },
+    "rnn": {
+      "accuracy": 0.9217391304347826,
+      "precision": 0.970873786407767,
+      "recall": 0.8695652173913043,
+      "f1": 0.9174311926605505,
+      "auc": 0.9874480151228733,
+      "n": 460,
+      "best_val_loss": 0.10209
+    },
+    "cnn2d": {
+      "accuracy": 0.5425531914893617,
+      "precision": 0.5358744394618834,
+      "recall": 0.6356382978723404,
+      "f1": 0.5815085158150851,
+      "auc": 0.5558793571751924,
+      "n": 752,
+      "auc_ci95": [
+        0.5253,
+        0.5902
+      ],
+      "ne_india": {
+        "accuracy": 0.546448087431694,
+        "precision": 0.5388127853881278,
+        "recall": 0.644808743169399,
+        "f1": 0.5870646766169154,
+        "auc": 0.5569291409119412,
+        "n": 366,
+        "auc_ci95": [
+          0.5107,
+          0.6051
+        ]
+      },
+      "fold_val_auc": [
+        0.5955,
+        0.5675,
+        0.6063,
+        0.5056,
+        0.6527
+      ],
+      "fold_sizes_fit_val_test": [
+        [
+          470,
+          134,
+          148
+        ],
+        [
+          460,
+          142,
+          150
+        ],
+        [
+          498,
+          108,
+          146
+        ],
+        [
+          496,
+          128,
+          128
+        ],
+        [
+          460,
+          112,
+          180
+        ]
+      ],
+      "deployed": "mean of the 5 fold models (on a new site every member is unseen)",
+      "n_patches": 752,
+      "n_positive": 376,
+      "n_sites": 279,
+      "sources": {
+        "ner": 366,
+        "regional": 386
+      },
+      "protocol": "5-fold cross-validation by site: each patch scored once by a model that never saw its site (overlapping footprints share a fold)",
+      "design": "paired: each landslide image has a quiet-date image of the same spot, same season, same Sentinel-1 years (Oct 2014 - Sep 2017)",
+      "augmentation": "random rotation (0/90/180/270) + mirror per training patch",
+      "input": "linear backscatter [0,1]; current VV/VH",
+      "in_channels": 2,
+      "variant": 0
+    },
+    "rf": {
+      "accuracy": 0.9369565217391305,
+      "precision": 0.935064935064935,
+      "recall": 0.9391304347826087,
+      "f1": 0.9370932754880694,
+      "auc": 0.9919470699432893,
+      "confusion_matrix": [
+        [
+          215,
+          15
+        ],
+        [
+          14,
+          216
+        ]
+      ]
+    }
+  },
+  "rf_train_metrics": {
+    "accuracy": 0.9846547314578005,
+    "precision": 0.9846547314578005,
+    "recall": 0.9846547314578005,
+    "f1": 0.9846547314578005,
+    "auc": 0.9992363341422412,
+    "confusion_matrix": [
+      [
+        770,
+        12
+      ],
+      [
+        12,
+        770
+      ]
+    ]
+  },
+  "rf_test_metrics": {
+    "accuracy": 0.9369565217391305,
+    "precision": 0.935064935064935,
+    "recall": 0.9391304347826087,
+    "f1": 0.9370932754880694,
+    "auc": 0.9919470699432893,
+    "confusion_matrix": [
+      [
+        215,
+        15
+      ],
+      [
+        14,
+        216
+      ]
+    ]
+  },
+  "temporal_attention_metrics": {
+    "accuracy": 0.6166666666666667,
+    "precision": 0.6060606060606061,
+    "recall": 0.6666666666666666,
+    "f1": 0.6349206349206349,
+    "auc": 0.6666666666666666,
+    "n": 60,
+    "n_train": 240,
+    "n_test": 60,
+    "mean_attention_by_day": [
+      0.15598537027835846,
+      0.18093661963939667,
+      0.17024755477905273,
+      0.14847125113010406,
+      0.13543768227100372,
+      0.11739914119243622,
+      0.09152231365442276
+    ],
+    "window": [
+      7,
+      5
+    ]
+  },
+  "forecast_metrics": {
+    "overall": {
+      "accuracy": 0.5633333333333334,
+      "precision": 0.5545977011494253,
+      "recall": 0.6433333333333333,
+      "f1": 0.595679012345679,
+      "auc": 0.5859222222222222,
+      "n": 600
+    },
+    "per_lead": {
+      "0": {
+        "accuracy": 0.61,
+        "precision": 0.5901639344262295,
+        "recall": 0.72,
+        "f1": 0.6486486486486487,
+        "auc": 0.6432,
+        "n": 100
+      },
+      "1": {
+        "accuracy": 0.57,
+        "precision": 0.559322033898305,
+        "recall": 0.66,
+        "f1": 0.6055045871559633,
+        "auc": 0.6348,
+        "n": 100
+      },
+      "2": {
+        "accuracy": 0.57,
+        "precision": 0.559322033898305,
+        "recall": 0.66,
+        "f1": 0.6055045871559633,
+        "auc": 0.6012000000000001,
+        "n": 100
+      },
+      "3": {
+        "accuracy": 0.56,
+        "precision": 0.5576923076923077,
+        "recall": 0.58,
+        "f1": 0.5686274509803921,
+        "auc": 0.5636000000000001,
+        "n": 100
+      },
+      "5": {
+        "accuracy": 0.56,
+        "precision": 0.5535714285714286,
+        "recall": 0.62,
+        "f1": 0.5849056603773585,
+        "auc": 0.5528,
+        "n": 100
+      },
+      "7": {
+        "accuracy": 0.51,
+        "precision": 0.5081967213114754,
+        "recall": 0.62,
+        "f1": 0.5585585585585585,
+        "auc": 0.5376,
+        "n": 100
+      }
+    },
+    "n_train": 2400,
+    "n_test": 600,
+    "split": "by site",
+    "test_sites": 50,
+    "leads": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7
+    ],
+    "window": [
+      7,
+      5
+    ],
+    "max_lead": 7
+  },
+  "rf_test_accuracy": 0.9369565217391305,
+  "training_date": "2026-11-28T22:07:01.173757+00:00",
+  "note": "Schema 6: tabular members use the 5 snapshot inputs every source has for real; the attention members use all 17 \u2014 rainfall, soil moisture (surface + root zone), seismicity, temporal precursors, temperature, MODIS vegetation, DEM terrain and Sentinel-1 backscatter. Missing real values are filled from recorded training medians (tabular_impute / static_impute in model.pkg); values outside the training range are clamped to it (tabular_bounds / static_bounds).",
+  "tabular_impute": {
+    "rainfall_mm": 11.2,
+    "slope_angle_deg": 17.380000000000003,
+    "soil_saturation": 0.9489,
+    "vegetation_cover": 0.7906500000000001,
+    "earthquake_activity": 1.5
+  },
+  "static_impute": {
+    "rainfall_mm": 11.200000762939453,
+    "slope_angle_deg": 17.380001068115234,
+    "soil_saturation": 0.9488999843597412,
+    "vegetation_cover": 0.7906500101089478,
+    "earthquake_activity": 1.5,
+    "rainfall_7d_sum": 102.25,
+    "rainfall_trend": 0.22679999470710754,
+    "soil_moisture_trend": 0.0010000000474974513,
+    "temp_spike_c": 1.5700000524520874,
+    "earthquake_7d_count": 0.0,
+    "soil_moisture_deep": 0.42800000309944153,
+    "ndvi": 0.6929999589920044,
+    "elevation_m": 800.5,
+    "relief_m": 359.0,
+    "s1_vv_db": -5.922999858856201,
+    "s1_vh_db": -12.303999900817871,
+    "s1_available": 0.0
+  },
+  "tabular_bounds": {
+    "rainfall_mm": [
+      0.0,
+      299.919102159
+    ],
+    "slope_angle_deg": [
+      0.65,
+      59.9667324336
+    ],
+    "soil_saturation": [
+      0.0006522119,
+      1.0
+    ],
+    "vegetation_cover": [
+      0.0069,
+      1.0
+    ],
+    "earthquake_activity": [
+      0.0016411578,
+      6.9
+    ]
+  },
+  "static_bounds": {
+    "rainfall_mm": [
+      0.0,
+      234.10000610351562
+    ],
+    "slope_angle_deg": [
+      0.4099999964237213,
+      47.970001220703125
+    ],
+    "soil_saturation": [
+      0.26600000262260437,
+      1.0
+    ],
+    "vegetation_cover": [
+      0.006899999920278788,
+      1.0
+    ],
+    "earthquake_activity": [
+      1.5,
+      6.900000095367432
+    ],
+    "rainfall_7d_sum": [
+      0.0,
+      906.2999877929688
+    ],
+    "rainfall_trend": [
+      -29.07859992980957,
+      30.149999618530273
+    ],
+    "soil_moisture_trend": [
+      -0.27000001072883606,
+      0.27000001072883606
+    ],
+    "temp_spike_c": [
+      0.23999999463558197,
+      6.340000152587891
+    ],
+    "earthquake_7d_count": [
+      0.0,
+      6.0
+    ],
+    "soil_moisture_deep": [
+      0.16899999976158142,
+      0.5170000195503235
+    ],
+    "ndvi": [
+      0.10520000010728836,
+      0.9405999779701233
+    ],
+    "elevation_m": [
+      9.0,
+      4439.0
+    ],
+    "relief_m": [
+      6.0,
+      1387.0
+    ],
+    "s1_vv_db": [
+      -10.41100025177002,
+      -3.9790000915527344
+    ],
+    "s1_vh_db": [
+      -17.076000213623047,
+      -10.680999755859375
+    ],
+    "s1_available": [
+      0.0,
+      1.0
+    ]
+  }
+}

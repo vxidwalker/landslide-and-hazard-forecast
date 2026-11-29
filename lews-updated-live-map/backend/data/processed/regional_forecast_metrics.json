@@ -1,0 +1,496 @@
+{
+  "version": "regional-forecast-1.1",
+  "trained_at": "2026-11-22T11:43:00+00:00",
+  "datasets": {
+    "global": {
+      "dataset": "global",
+      "regions": 933,
+      "months": 93,
+      "rows": 86769,
+      "events": 9535,
+      "validation_years": [
+        2013,
+        2014,
+        2015
+      ],
+      "validation": {
+        "flat": {
+          "mean_poisson_deviance": 0.5075,
+          "mae": 0.1779,
+          "observed_total": 3475,
+          "predicted_total": 3911.0
+        },
+        "climatology": {
+          "mean_poisson_deviance": 0.5868,
+          "mae": 0.1662,
+          "observed_total": 3475,
+          "predicted_total": 3825.9
+        },
+        "seasonal_index": {
+          "mean_poisson_deviance": 0.4695,
+          "mae": 0.1682,
+          "observed_total": 3475,
+          "predicted_total": 3928.7
+        },
+        "glm_seasonal": {
+          "mean_poisson_deviance": 0.5145,
+          "mae": 0.1634,
+          "observed_total": 3475,
+          "predicted_total": 3599.5
+        },
+        "glm_weather": {
+          "mean_poisson_deviance": 0.4529,
+          "mae": 0.1405,
+          "observed_total": 3475,
+          "predicted_total": 2995.6
+        },
+        "gbm_seasonal[leaves=15,iter=200]": {
+          "mean_poisson_deviance": 0.5582,
+          "mae": 0.1649,
+          "observed_total": 3475,
+          "predicted_total": 3762.2
+        },
+        "gbm_seasonal[leaves=31,iter=300]": {
+          "mean_poisson_deviance": 0.5642,
+          "mae": 0.1653,
+          "observed_total": 3475,
+          "predicted_total": 3770.2
+        },
+        "gbm_weather[leaves=15,iter=200]": {
+          "mean_poisson_deviance": 0.505,
+          "mae": 0.1427,
+          "observed_total": 3475,
+          "predicted_total": 3088.0
+        },
+        "gbm_weather[leaves=31,iter=300]": {
+          "mean_poisson_deviance": 0.5103,
+          "mae": 0.1422,
+          "observed_total": 3475,
+          "predicted_total": 3042.4
+        }
+      },
+      "chosen": "glm_weather",
+      "chosen_config": null,
+      "chosen_features": [
+        "log_level",
+        "log_season",
+        "log_pn",
+        "month_sin",
+        "month_cos",
+        "p_anom",
+        "p_anom_prev",
+        "w_anom"
+      ],
+      "test_period": [
+        "2016-01",
+        "2017-09"
+      ],
+      "test": {
+        "flat": {
+          "mean_poisson_deviance": 0.5792,
+          "mae": 0.1896,
+          "observed_total": 2438,
+          "predicted_total": 2213.3,
+          "within_region_corr": -0.0,
+          "regions_for_corr": 36,
+          "deviance_skill_vs_climatology": 0.141
+        },
+        "climatology": {
+          "mean_poisson_deviance": 0.6742,
+          "mae": 0.1809,
+          "observed_total": 2438,
+          "predicted_total": 2258.3,
+          "within_region_corr": 0.248,
+          "regions_for_corr": 57,
+          "deviance_skill_vs_climatology": 0.0
+        },
+        "seasonal_index": {
+          "mean_poisson_deviance": 0.5522,
+          "mae": 0.1794,
+          "observed_total": 2438,
+          "predicted_total": 2241.0,
+          "within_region_corr": 0.277,
+          "regions_for_corr": 57,
+          "deviance_skill_vs_climatology": 0.181
+        },
+        "glm_seasonal": {
+          "mean_poisson_deviance": 0.6041,
+          "mae": 0.1771,
+          "observed_total": 2438,
+          "predicted_total": 2128.5,
+          "within_region_corr": 0.254,
+          "regions_for_corr": 57,
+          "deviance_skill_vs_climatology": 0.104
+        },
+        "glm_weather": {
+          "mean_poisson_deviance": 0.5369,
+          "mae": 0.1723,
+          "observed_total": 2438,
+          "predicted_total": 2275.8,
+          "within_region_corr": 0.397,
+          "regions_for_corr": 57,
+          "deviance_skill_vs_climatology": 0.204
+        },
+        "gbm_seasonal": {
+          "mean_poisson_deviance": 0.6436,
+          "mae": 0.1805,
+          "observed_total": 2438,
+          "predicted_total": 2253.1,
+          "within_region_corr": 0.261,
+          "regions_for_corr": 57,
+          "deviance_skill_vs_climatology": 0.045
+        },
+        "gbm_weather": {
+          "mean_poisson_deviance": 0.5972,
+          "mae": 0.1807,
+          "observed_total": 2438,
+          "predicted_total": 2446.8,
+          "within_region_corr": 0.372,
+          "regions_for_corr": 57,
+          "deviance_skill_vs_climatology": 0.114
+        }
+      },
+      "test_active_regions": {
+        "climatology": {
+          "mean_poisson_deviance": 2.1455,
+          "mae": 0.7151,
+          "observed_total": 1481,
+          "predicted_total": 1497.3,
+          "within_region_corr": 0.262,
+          "regions_for_corr": 48
+        },
+        "seasonal_index": {
+          "mean_poisson_deviance": 1.707,
+          "mae": 0.7099,
+          "observed_total": 1481,
+          "predicted_total": 1502.2,
+          "within_region_corr": 0.287,
+          "regions_for_corr": 48
+        },
+        "glm_weather": {
+          "mean_poisson_deviance": 1.6762,
+          "mae": 0.6915,
+          "observed_total": 1481,
+          "predicted_total": 1592.8,
+          "within_region_corr": 0.396,
+          "regions_for_corr": 48
+        },
+        "gbm_seasonal": {
+          "mean_poisson_deviance": 2.0436,
+          "mae": 0.7204,
+          "observed_total": 1481,
+          "predicted_total": 1509.1,
+          "within_region_corr": 0.268,
+          "regions_for_corr": 48
+        },
+        "gbm_weather": {
+          "mean_poisson_deviance": 1.8233,
+          "mae": 0.7347,
+          "observed_total": 1481,
+          "predicted_total": 1678.6,
+          "within_region_corr": 0.382,
+          "regions_for_corr": 48
+        }
+      },
+      "active_rule": ">= 12 events in 2010-2015",
+      "nb_dispersion_alpha": 1.1296,
+      "interval": "80% (negative binomial 10th-90th percentile)",
+      "test_interval_coverage": 0.956,
+      "test_interval_coverage_active": 0.899,
+      "test_permutation_importance": [
+        {
+          "feature": "log_level",
+          "deviance_increase": 0.39993
+        },
+        {
+          "feature": "log_season",
+          "deviance_increase": 0.13225
+        },
+        {
+          "feature": "p_anom",
+          "deviance_increase": 0.09965
+        },
+        {
+          "feature": "w_anom",
+          "deviance_increase": 0.00654
+        },
+        {
+          "feature": "log_pn",
+          "deviance_increase": 0.00515
+        },
+        {
+          "feature": "p_anom_prev",
+          "deviance_increase": 0.00081
+        },
+        {
+          "feature": "month_sin",
+          "deviance_increase": 0.00019
+        },
+        {
+          "feature": "month_cos",
+          "deviance_increase": -0.00011
+        }
+      ],
+      "weather_bounds": {
+        "p_anom": [
+          -1.8310759016631772,
+          1.2005204271371863
+        ],
+        "p_anom_prev": [
+          -1.8303297842440878,
+          1.2039095328340808
+        ],
+        "w_anom": [
+          -0.18100000000000005,
+          0.2096
+        ]
+      },
+      "seconds": 63.2
+    },
+    "ner": {
+      "dataset": "ner",
+      "regions": 9,
+      "months": 93,
+      "rows": 837,
+      "events": 449,
+      "validation_years": [
+        2013,
+        2014,
+        2015
+      ],
+      "validation": {
+        "flat": {
+          "mean_poisson_deviance": 2.1278,
+          "mae": 0.7813,
+          "observed_total": 154,
+          "predicted_total": 151.3
+        },
+        "climatology": {
+          "mean_poisson_deviance": 1.7545,
+          "mae": 0.653,
+          "observed_total": 154,
+          "predicted_total": 149.6
+        },
+        "seasonal_index": {
+          "mean_poisson_deviance": 1.5369,
+          "mae": 0.6646,
+          "observed_total": 154,
+          "predicted_total": 151.4
+        },
+        "glm_seasonal": {
+          "mean_poisson_deviance": 1.643,
+          "mae": 0.6535,
+          "observed_total": 154,
+          "predicted_total": 148.2
+        },
+        "glm_weather": {
+          "mean_poisson_deviance": 1.4585,
+          "mae": 0.6328,
+          "observed_total": 154,
+          "predicted_total": 148.0
+        },
+        "gbm_seasonal[leaves=15,iter=200]": {
+          "mean_poisson_deviance": 1.7019,
+          "mae": 0.6542,
+          "observed_total": 154,
+          "predicted_total": 149.4
+        },
+        "gbm_seasonal[leaves=31,iter=300]": {
+          "mean_poisson_deviance": 1.7262,
+          "mae": 0.6535,
+          "observed_total": 154,
+          "predicted_total": 149.4
+        },
+        "gbm_weather[leaves=15,iter=200]": {
+          "mean_poisson_deviance": 1.7844,
+          "mae": 0.5975,
+          "observed_total": 154,
+          "predicted_total": 117.7
+        },
+        "gbm_weather[leaves=31,iter=300]": {
+          "mean_poisson_deviance": 1.881,
+          "mae": 0.5828,
+          "observed_total": 154,
+          "predicted_total": 107.9
+        }
+      },
+      "chosen": "glm_weather",
+      "chosen_config": null,
+      "chosen_features": [
+        "log_level",
+        "log_season",
+        "log_pn",
+        "month_sin",
+        "month_cos",
+        "p_anom",
+        "p_anom_prev",
+        "w_anom"
+      ],
+      "test_period": [
+        "2016-01",
+        "2017-09"
+      ],
+      "test": {
+        "flat": {
+          "mean_poisson_deviance": 2.4105,
+          "mae": 0.9307,
+          "observed_total": 140,
+          "predicted_total": 91.4,
+          "within_region_corr": 0.0,
+          "regions_for_corr": 3,
+          "deviance_skill_vs_climatology": 0.118
+        },
+        "climatology": {
+          "mean_poisson_deviance": 2.7316,
+          "mae": 0.8753,
+          "observed_total": 140,
+          "predicted_total": 100.0,
+          "within_region_corr": 0.298,
+          "regions_for_corr": 5,
+          "deviance_skill_vs_climatology": 0.0
+        },
+        "seasonal_index": {
+          "mean_poisson_deviance": 2.18,
+          "mae": 0.8533,
+          "observed_total": 140,
+          "predicted_total": 100.3,
+          "within_region_corr": 0.329,
+          "regions_for_corr": 5,
+          "deviance_skill_vs_climatology": 0.202
+        },
+        "glm_seasonal": {
+          "mean_poisson_deviance": 2.5536,
+          "mae": 0.8846,
+          "observed_total": 140,
+          "predicted_total": 99.6,
+          "within_region_corr": 0.27,
+          "regions_for_corr": 5,
+          "deviance_skill_vs_climatology": 0.065
+        },
+        "glm_weather": {
+          "mean_poisson_deviance": 2.3752,
+          "mae": 1.0496,
+          "observed_total": 140,
+          "predicted_total": 170.0,
+          "within_region_corr": 0.374,
+          "regions_for_corr": 5,
+          "deviance_skill_vs_climatology": 0.13
+        },
+        "gbm_seasonal": {
+          "mean_poisson_deviance": 2.6854,
+          "mae": 0.8743,
+          "observed_total": 140,
+          "predicted_total": 99.9,
+          "within_region_corr": 0.299,
+          "regions_for_corr": 5,
+          "deviance_skill_vs_climatology": 0.017
+        },
+        "gbm_weather": {
+          "mean_poisson_deviance": 2.7245,
+          "mae": 1.0231,
+          "observed_total": 140,
+          "predicted_total": 152.7,
+          "within_region_corr": 0.443,
+          "regions_for_corr": 5,
+          "deviance_skill_vs_climatology": 0.003
+        }
+      },
+      "test_active_regions": {
+        "climatology": {
+          "mean_poisson_deviance": 3.0499,
+          "mae": 0.9739,
+          "observed_total": 139,
+          "predicted_total": 98.9,
+          "within_region_corr": 0.298,
+          "regions_for_corr": 5
+        },
+        "seasonal_index": {
+          "mean_poisson_deviance": 2.426,
+          "mae": 0.9487,
+          "observed_total": 139,
+          "predicted_total": 99.1,
+          "within_region_corr": 0.329,
+          "regions_for_corr": 5
+        },
+        "glm_weather": {
+          "mean_poisson_deviance": 2.6096,
+          "mae": 1.1489,
+          "observed_total": 139,
+          "predicted_total": 163.9,
+          "within_region_corr": 0.374,
+          "regions_for_corr": 5
+        },
+        "gbm_seasonal": {
+          "mean_poisson_deviance": 2.9954,
+          "mae": 0.9725,
+          "observed_total": 139,
+          "predicted_total": 98.8,
+          "within_region_corr": 0.299,
+          "regions_for_corr": 5
+        },
+        "gbm_weather": {
+          "mean_poisson_deviance": 3.0248,
+          "mae": 1.1291,
+          "observed_total": 139,
+          "predicted_total": 149.1,
+          "within_region_corr": 0.443,
+          "regions_for_corr": 5
+        }
+      },
+      "active_rule": ">= 12 events in 2010-2015",
+      "nb_dispersion_alpha": 1.6676,
+      "interval": "80% (negative binomial 10th-90th percentile)",
+      "test_interval_coverage": 0.921,
+      "test_interval_coverage_active": 0.911,
+      "test_permutation_importance": [
+        {
+          "feature": "log_season",
+          "deviance_increase": 3.73848
+        },
+        {
+          "feature": "log_level",
+          "deviance_increase": 0.69034
+        },
+        {
+          "feature": "month_sin",
+          "deviance_increase": 0.44864
+        },
+        {
+          "feature": "month_cos",
+          "deviance_increase": 0.3697
+        },
+        {
+          "feature": "p_anom",
+          "deviance_increase": 0.32306
+        },
+        {
+          "feature": "log_pn",
+          "deviance_increase": 0.03013
+        },
+        {
+          "feature": "p_anom_prev",
+          "deviance_increase": 0.00686
+        },
+        {
+          "feature": "w_anom",
+          "deviance_increase": -0.01867
+        }
+      ],
+      "weather_bounds": {
+        "p_anom": [
+          -1.8842588111113805,
+          1.2037994284921991
+        ],
+        "p_anom_prev": [
+          -1.8842588111113805,
+          1.2037994284921991
+        ],
+        "w_anom": [
+          -0.10799969999999993,
+          0.19757380000000066
+        ]
+      },
+      "seconds": 15.8
+    }
+  }
+}

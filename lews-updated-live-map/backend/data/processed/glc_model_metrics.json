@@ -1,0 +1,864 @@
+{
+  "version": "glc-fatality-1.0",
+  "trained_at": "2026-11-21T13:04:19+00:00",
+  "xgboost_version": "3.4.1",
+  "target": "fatal (>= 1 recorded death) vs non-fatal, reported landslides with a known fatality count",
+  "years": [
+    2010,
+    2017
+  ],
+  "splits": {
+    "train": [
+      2010,
+      2014
+    ],
+    "validation": [
+      2015,
+      2015
+    ],
+    "test": [
+      2016,
+      2017
+    ]
+  },
+  "num_features": [
+    "latitude",
+    "longitude",
+    "month_sin",
+    "month_cos",
+    "log_population"
+  ],
+  "feature_groups": {
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "month_sin": "month",
+    "month_cos": "month",
+    "log_population": "population",
+    "landslide_setting": "setting",
+    "landslide_trigger": "trigger",
+    "landslide_size": "size"
+  },
+  "source": "NASA Global Landslide Catalog export, cleaned per the Team Yellow EDA (scripts/10), country/population k-NN imputed (scripts/11)",
+  "tracks": {
+    "pre": {
+      "label": "Pre-impact hazard triage",
+      "features": [
+        "latitude",
+        "longitude",
+        "month_sin",
+        "month_cos",
+        "log_population",
+        "landslide_setting",
+        "landslide_trigger"
+      ],
+      "levels": {
+        "landslide_setting": [
+          "above_river",
+          "above_road",
+          "below_road",
+          "bluff",
+          "burned_area",
+          "deforested_slope",
+          "engineered_slope",
+          "mine",
+          "natural_slope",
+          "other",
+          "retaining_wall",
+          "unknown",
+          "urban"
+        ],
+        "landslide_trigger": [
+          "construction",
+          "continuous_rain",
+          "downpour",
+          "earthquake",
+          "flooding",
+          "freeze_thaw",
+          "mining",
+          "monsoon",
+          "no_apparent_trigger",
+          "other",
+          "rain",
+          "snowfall_snowmelt",
+          "tropical_cyclone",
+          "unknown"
+        ]
+      },
+      "level_counts": {
+        "landslide_setting": {
+          "unknown": 4390,
+          "above_road": 2965,
+          "natural_slope": 516,
+          "urban": 243,
+          "below_road": 189,
+          "mine": 144,
+          "above_river": 128,
+          "other": 66,
+          "retaining_wall": 47,
+          "deforested_slope": 45,
+          "bluff": 44,
+          "burned_area": 24,
+          "engineered_slope": 22
+        },
+        "landslide_trigger": {
+          "downpour": 3756,
+          "rain": 1761,
+          "unknown": 1625,
+          "continuous_rain": 679,
+          "tropical_cyclone": 352,
+          "snowfall_snowmelt": 123,
+          "monsoon": 96,
+          "earthquake": 83,
+          "mining": 81,
+          "construction": 77,
+          "flooding": 66,
+          "other": 48,
+          "no_apparent_trigger": 42,
+          "freeze_thaw": 34
+        }
+      },
+      "platt": [
+        0.7770636216685407,
+        -1.1237917287290584
+      ],
+      "selected": {
+        "params": {
+          "learning_rate": 0.05,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "max_depth": 4,
+          "min_child_weight": 1
+        },
+        "class_weighted": true,
+        "n_estimators": 251,
+        "val_pr_auc": 0.5766,
+        "val_roc_auc": 0.8674
+      },
+      "selection_trials": [
+        {
+          "params": {
+            "max_depth": 4,
+            "min_child_weight": 1
+          },
+          "weighted": true,
+          "n_estimators": 251,
+          "val_pr_auc": 0.5765737097695799,
+          "val_roc_auc": 0.8673669467787114
+        },
+        {
+          "params": {
+            "max_depth": 6,
+            "min_child_weight": 5
+          },
+          "weighted": true,
+          "n_estimators": 202,
+          "val_pr_auc": 0.5761190608610536,
+          "val_roc_auc": 0.8640151951191435
+        },
+        {
+          "params": {
+            "max_depth": 6,
+            "min_child_weight": 10
+          },
+          "weighted": true,
+          "n_estimators": 202,
+          "val_pr_auc": 0.575460303023394,
+          "val_roc_auc": 0.865480986915314
+        },
+        {
+          "params": {
+            "max_depth": 4,
+            "min_child_weight": 10
+          },
+          "weighted": true,
+          "n_estimators": 252,
+          "val_pr_auc": 0.5740979149240042,
+          "val_roc_auc": 0.8666359694562755
+        },
+        {
+          "params": {
+            "max_depth": 5,
+            "min_child_weight": 1
+          },
+          "weighted": true,
+          "n_estimators": 286,
+          "val_pr_auc": 0.5737834517312028,
+          "val_roc_auc": 0.8643682130386402
+        },
+        {
+          "params": {
+            "max_depth": 5,
+            "min_child_weight": 10
+          },
+          "weighted": true,
+          "n_estimators": 199,
+          "val_pr_auc": 0.571499488691821,
+          "val_roc_auc": 0.8652315720808871
+        },
+        {
+          "params": {
+            "max_depth": 4,
+            "min_child_weight": 5
+          },
+          "weighted": true,
+          "n_estimators": 252,
+          "val_pr_auc": 0.5713361182770194,
+          "val_roc_auc": 0.8649361114308737
+        },
+        {
+          "params": {
+            "max_depth": 4,
+            "min_child_weight": 5
+          },
+          "weighted": false,
+          "n_estimators": 194,
+          "val_pr_auc": 0.5701854403868263,
+          "val_roc_auc": 0.8649341928552241
+        }
+      ],
+      "threshold": {
+        "high": 0.2222,
+        "elevated": 0.0768,
+        "train_fatal_rate": 0.234,
+        "rule": "HIGH >= the F1-optimal threshold on the 2015 validation PR curve; ELEVATED >= the highest score that still caught 95% of 2015's fatal events; LOW below"
+      },
+      "validation": {
+        "n": 1333,
+        "fatal": 238,
+        "prevalence": 0.1785,
+        "roc_auc": 0.8674,
+        "pr_auc": 0.5766,
+        "brier": 0.1036,
+        "threshold": 0.2222,
+        "precision": 0.46,
+        "recall": 0.8445,
+        "f1": 0.5956,
+        "flagged_pct": 32.8
+      },
+      "test": {
+        "xgboost": {
+          "n": 2387,
+          "fatal": 442,
+          "prevalence": 0.1852,
+          "roc_auc": 0.8957,
+          "pr_auc": 0.6189,
+          "brier": 0.0985,
+          "threshold": 0.2222,
+          "precision": 0.5138,
+          "recall": 0.8439,
+          "f1": 0.6387,
+          "flagged_pct": 30.4
+        },
+        "logistic_regression": {
+          "n": 2387,
+          "fatal": 442,
+          "prevalence": 0.1852,
+          "roc_auc": 0.8544,
+          "pr_auc": 0.5373,
+          "brier": 0.1121,
+          "threshold": 0.2492,
+          "precision": 0.4961,
+          "recall": 0.7172,
+          "f1": 0.5865,
+          "flagged_pct": 26.8
+        },
+        "location_only_xgboost": {
+          "n": 2387,
+          "fatal": 442,
+          "prevalence": 0.1852,
+          "roc_auc": 0.8447,
+          "pr_auc": 0.4702,
+          "brier": 0.116
+        },
+        "prevalence_baseline": {
+          "n": 2387,
+          "fatal": 442,
+          "prevalence": 0.1852,
+          "roc_auc": 0.5,
+          "pr_auc": 0.1852,
+          "brier": 0.1523
+        }
+      },
+      "test_by_year": {
+        "2016": {
+          "n": 1167,
+          "fatal": 258,
+          "prevalence": 0.2211,
+          "roc_auc": 0.8787,
+          "pr_auc": 0.6368,
+          "brier": 0.1144,
+          "threshold": 0.2222,
+          "precision": 0.5203,
+          "recall": 0.845,
+          "f1": 0.644,
+          "flagged_pct": 35.9
+        },
+        "2017": {
+          "n": 1220,
+          "fatal": 184,
+          "prevalence": 0.1508,
+          "roc_auc": 0.9101,
+          "pr_auc": 0.5932,
+          "brier": 0.0832,
+          "threshold": 0.2222,
+          "precision": 0.5049,
+          "recall": 0.8424,
+          "f1": 0.6314,
+          "flagged_pct": 25.2
+        }
+      },
+      "test_by_population_source": {
+        "population_recorded": {
+          "n": 756,
+          "fatal": 129,
+          "prevalence": 0.1706,
+          "roc_auc": 0.8996,
+          "pr_auc": 0.6081,
+          "brier": 0.0925,
+          "threshold": 0.2222,
+          "precision": 0.5048,
+          "recall": 0.8217,
+          "f1": 0.6254,
+          "flagged_pct": 27.8
+        },
+        "population_imputed": {
+          "n": 1631,
+          "fatal": 313,
+          "prevalence": 0.1919,
+          "roc_auc": 0.8939,
+          "pr_auc": 0.6241,
+          "brier": 0.1013,
+          "threshold": 0.2222,
+          "precision": 0.5174,
+          "recall": 0.853,
+          "f1": 0.6441,
+          "flagged_pct": 31.6
+        }
+      },
+      "test_tiers": {
+        "LOW": {
+          "events_pct": 49.2,
+          "fatal_rate_pct": 0.7,
+          "share_of_fatal_pct": 1.8
+        },
+        "ELEVATED": {
+          "events_pct": 20.4,
+          "fatal_rate_pct": 12.5,
+          "share_of_fatal_pct": 13.8
+        },
+        "HIGH": {
+          "events_pct": 30.4,
+          "fatal_rate_pct": 51.4,
+          "share_of_fatal_pct": 84.4
+        }
+      },
+      "calibration_test": [
+        {
+          "mean_predicted": 0.004,
+          "observed_fatal_rate": 0.0,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.0087,
+          "observed_fatal_rate": 0.0084,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.0141,
+          "observed_fatal_rate": 0.0,
+          "n": 238
+        },
+        {
+          "mean_predicted": 0.0254,
+          "observed_fatal_rate": 0.0,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.0594,
+          "observed_fatal_rate": 0.0418,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.1117,
+          "observed_fatal_rate": 0.1218,
+          "n": 238
+        },
+        {
+          "mean_predicted": 0.1839,
+          "observed_fatal_rate": 0.1213,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.2964,
+          "observed_fatal_rate": 0.3739,
+          "n": 238
+        },
+        {
+          "mean_predicted": 0.4276,
+          "observed_fatal_rate": 0.5565,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.5965,
+          "observed_fatal_rate": 0.6276,
+          "n": 239
+        }
+      ],
+      "global_importance_test": [
+        {
+          "feature": "longitude",
+          "mean_abs_shap": 1.329
+        },
+        {
+          "feature": "setting",
+          "mean_abs_shap": 0.9104
+        },
+        {
+          "feature": "latitude",
+          "mean_abs_shap": 0.6554
+        },
+        {
+          "feature": "trigger",
+          "mean_abs_shap": 0.2212
+        },
+        {
+          "feature": "population",
+          "mean_abs_shap": 0.1563
+        },
+        {
+          "feature": "month",
+          "mean_abs_shap": 0.092
+        }
+      ],
+      "rows": {
+        "train_2010_2014": 5103,
+        "validation_2015": 1333,
+        "test_2016_2017": 2387,
+        "deployed_fit_2010_2017": 8823
+      },
+      "shap_check_max_gap": 4.915520548820496e-06
+    },
+    "post": {
+      "label": "Post-event rapid impact estimation",
+      "features": [
+        "latitude",
+        "longitude",
+        "month_sin",
+        "month_cos",
+        "log_population",
+        "landslide_setting",
+        "landslide_trigger",
+        "landslide_size"
+      ],
+      "levels": {
+        "landslide_setting": [
+          "above_river",
+          "above_road",
+          "below_road",
+          "bluff",
+          "burned_area",
+          "deforested_slope",
+          "engineered_slope",
+          "mine",
+          "natural_slope",
+          "other",
+          "retaining_wall",
+          "unknown",
+          "urban"
+        ],
+        "landslide_trigger": [
+          "construction",
+          "continuous_rain",
+          "downpour",
+          "earthquake",
+          "flooding",
+          "freeze_thaw",
+          "mining",
+          "monsoon",
+          "no_apparent_trigger",
+          "other",
+          "rain",
+          "snowfall_snowmelt",
+          "tropical_cyclone",
+          "unknown"
+        ],
+        "landslide_size": [
+          "large",
+          "medium",
+          "small",
+          "unknown",
+          "very_large",
+          "other"
+        ]
+      },
+      "level_counts": {
+        "landslide_setting": {
+          "unknown": 4390,
+          "above_road": 2965,
+          "natural_slope": 516,
+          "urban": 243,
+          "below_road": 189,
+          "mine": 144,
+          "above_river": 128,
+          "other": 66,
+          "retaining_wall": 47,
+          "deforested_slope": 45,
+          "bluff": 44,
+          "burned_area": 24,
+          "engineered_slope": 22
+        },
+        "landslide_trigger": {
+          "downpour": 3756,
+          "rain": 1761,
+          "unknown": 1625,
+          "continuous_rain": 679,
+          "tropical_cyclone": 352,
+          "snowfall_snowmelt": 123,
+          "monsoon": 96,
+          "earthquake": 83,
+          "mining": 81,
+          "construction": 77,
+          "flooding": 66,
+          "other": 48,
+          "no_apparent_trigger": 42,
+          "freeze_thaw": 34
+        },
+        "landslide_size": {
+          "medium": 4855,
+          "small": 2491,
+          "unknown": 854,
+          "large": 543,
+          "very_large": 77,
+          "other": 3
+        }
+      },
+      "platt": [
+        0.6621093556182441,
+        -0.9327800001911403
+      ],
+      "selected": {
+        "params": {
+          "learning_rate": 0.05,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "max_depth": 5,
+          "min_child_weight": 1
+        },
+        "class_weighted": true,
+        "n_estimators": 281,
+        "val_pr_auc": 0.5833,
+        "val_roc_auc": 0.8674
+      },
+      "selection_trials": [
+        {
+          "params": {
+            "max_depth": 5,
+            "min_child_weight": 1
+          },
+          "weighted": true,
+          "n_estimators": 281,
+          "val_pr_auc": 0.5832591406644978,
+          "val_roc_auc": 0.8673918882621543
+        },
+        {
+          "params": {
+            "max_depth": 6,
+            "min_child_weight": 1
+          },
+          "weighted": false,
+          "n_estimators": 104,
+          "val_pr_auc": 0.5745556469549372,
+          "val_roc_auc": 0.8664441118913319
+        },
+        {
+          "params": {
+            "max_depth": 6,
+            "min_child_weight": 5
+          },
+          "weighted": true,
+          "n_estimators": 204,
+          "val_pr_auc": 0.5721696187666145,
+          "val_roc_auc": 0.8701316142895513
+        },
+        {
+          "params": {
+            "max_depth": 4,
+            "min_child_weight": 10
+          },
+          "weighted": false,
+          "n_estimators": 196,
+          "val_pr_auc": 0.5715480029995349,
+          "val_roc_auc": 0.871395955642531
+        },
+        {
+          "params": {
+            "max_depth": 4,
+            "min_child_weight": 5
+          },
+          "weighted": true,
+          "n_estimators": 301,
+          "val_pr_auc": 0.5705895416470268,
+          "val_roc_auc": 0.8711810751697939
+        },
+        {
+          "params": {
+            "max_depth": 4,
+            "min_child_weight": 1
+          },
+          "weighted": true,
+          "n_estimators": 301,
+          "val_pr_auc": 0.5695686446815968,
+          "val_roc_auc": 0.8676144430374888
+        },
+        {
+          "params": {
+            "max_depth": 5,
+            "min_child_weight": 5
+          },
+          "weighted": false,
+          "n_estimators": 134,
+          "val_pr_auc": 0.5686318670865746,
+          "val_roc_auc": 0.8700702198687693
+        },
+        {
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 5
+          },
+          "weighted": true,
+          "n_estimators": 298,
+          "val_pr_auc": 0.5682200916159836,
+          "val_roc_auc": 0.8697459805840144
+        }
+      ],
+      "threshold": {
+        "high": 0.2407,
+        "elevated": 0.0785,
+        "train_fatal_rate": 0.234,
+        "rule": "HIGH >= the F1-optimal threshold on the 2015 validation PR curve; ELEVATED >= the highest score that still caught 95% of 2015's fatal events; LOW below"
+      },
+      "validation": {
+        "n": 1333,
+        "fatal": 238,
+        "prevalence": 0.1785,
+        "roc_auc": 0.8674,
+        "pr_auc": 0.5833,
+        "brier": 0.1031,
+        "threshold": 0.2407,
+        "precision": 0.4617,
+        "recall": 0.8361,
+        "f1": 0.5949,
+        "flagged_pct": 32.3
+      },
+      "test": {
+        "xgboost": {
+          "n": 2387,
+          "fatal": 442,
+          "prevalence": 0.1852,
+          "roc_auc": 0.8947,
+          "pr_auc": 0.6197,
+          "brier": 0.0992,
+          "threshold": 0.2407,
+          "precision": 0.512,
+          "recall": 0.8235,
+          "f1": 0.6314,
+          "flagged_pct": 29.8
+        },
+        "logistic_regression": {
+          "n": 2387,
+          "fatal": 442,
+          "prevalence": 0.1852,
+          "roc_auc": 0.8514,
+          "pr_auc": 0.5289,
+          "brier": 0.1169,
+          "threshold": 0.226,
+          "precision": 0.4744,
+          "recall": 0.6719,
+          "f1": 0.5562,
+          "flagged_pct": 26.2
+        },
+        "location_only_xgboost": {
+          "n": 2387,
+          "fatal": 442,
+          "prevalence": 0.1852,
+          "roc_auc": 0.8475,
+          "pr_auc": 0.4929,
+          "brier": 0.1158
+        },
+        "prevalence_baseline": {
+          "n": 2387,
+          "fatal": 442,
+          "prevalence": 0.1852,
+          "roc_auc": 0.5,
+          "pr_auc": 0.1852,
+          "brier": 0.1523
+        }
+      },
+      "test_by_year": {
+        "2016": {
+          "n": 1167,
+          "fatal": 258,
+          "prevalence": 0.2211,
+          "roc_auc": 0.873,
+          "pr_auc": 0.6202,
+          "brier": 0.1174,
+          "threshold": 0.2407,
+          "precision": 0.5193,
+          "recall": 0.8333,
+          "f1": 0.6399,
+          "flagged_pct": 35.5
+        },
+        "2017": {
+          "n": 1220,
+          "fatal": 184,
+          "prevalence": 0.1508,
+          "roc_auc": 0.9139,
+          "pr_auc": 0.6203,
+          "brier": 0.0817,
+          "threshold": 0.2407,
+          "precision": 0.5017,
+          "recall": 0.8098,
+          "f1": 0.6195,
+          "flagged_pct": 24.3
+        }
+      },
+      "test_by_population_source": {
+        "population_recorded": {
+          "n": 756,
+          "fatal": 129,
+          "prevalence": 0.1706,
+          "roc_auc": 0.892,
+          "pr_auc": 0.5967,
+          "brier": 0.0956,
+          "threshold": 0.2407,
+          "precision": 0.4904,
+          "recall": 0.7907,
+          "f1": 0.6053,
+          "flagged_pct": 27.5
+        },
+        "population_imputed": {
+          "n": 1631,
+          "fatal": 313,
+          "prevalence": 0.1919,
+          "roc_auc": 0.8958,
+          "pr_auc": 0.6305,
+          "brier": 0.1008,
+          "threshold": 0.2407,
+          "precision": 0.5209,
+          "recall": 0.8371,
+          "f1": 0.6422,
+          "flagged_pct": 30.8
+        }
+      },
+      "test_tiers": {
+        "LOW": {
+          "events_pct": 48.9,
+          "fatal_rate_pct": 1.2,
+          "share_of_fatal_pct": 3.2
+        },
+        "ELEVATED": {
+          "events_pct": 21.3,
+          "fatal_rate_pct": 12.6,
+          "share_of_fatal_pct": 14.5
+        },
+        "HIGH": {
+          "events_pct": 29.8,
+          "fatal_rate_pct": 51.2,
+          "share_of_fatal_pct": 82.4
+        }
+      },
+      "calibration_test": [
+        {
+          "mean_predicted": 0.0065,
+          "observed_fatal_rate": 0.0,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.0125,
+          "observed_fatal_rate": 0.0,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.0186,
+          "observed_fatal_rate": 0.0084,
+          "n": 238
+        },
+        {
+          "mean_predicted": 0.0289,
+          "observed_fatal_rate": 0.0,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.0601,
+          "observed_fatal_rate": 0.0502,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.1179,
+          "observed_fatal_rate": 0.1134,
+          "n": 238
+        },
+        {
+          "mean_predicted": 0.1932,
+          "observed_fatal_rate": 0.1464,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.3012,
+          "observed_fatal_rate": 0.3655,
+          "n": 238
+        },
+        {
+          "mean_predicted": 0.4279,
+          "observed_fatal_rate": 0.5272,
+          "n": 239
+        },
+        {
+          "mean_predicted": 0.6416,
+          "observed_fatal_rate": 0.6402,
+          "n": 239
+        }
+      ],
+      "global_importance_test": [
+        {
+          "feature": "longitude",
+          "mean_abs_shap": 1.3334
+        },
+        {
+          "feature": "setting",
+          "mean_abs_shap": 0.9278
+        },
+        {
+          "feature": "latitude",
+          "mean_abs_shap": 0.63
+        },
+        {
+          "feature": "size",
+          "mean_abs_shap": 0.4889
+        },
+        {
+          "feature": "trigger",
+          "mean_abs_shap": 0.2888
+        },
+        {
+          "feature": "population",
+          "mean_abs_shap": 0.1828
+        },
+        {
+          "feature": "month",
+          "mean_abs_shap": 0.1215
+        }
+      ],
+      "rows": {
+        "train_2010_2014": 5103,
+        "validation_2015": 1333,
+        "test_2016_2017": 2387,
+        "deployed_fit_2010_2017": 8823
+      },
+      "shap_check_max_gap": 4.3548643589019775e-06
+    }
+  },
+  "map_cells": 2879
+}

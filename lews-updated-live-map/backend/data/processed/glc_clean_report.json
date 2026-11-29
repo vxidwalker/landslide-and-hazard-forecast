@@ -1,0 +1,327 @@
+{
+  "input": "C:\\Users\\Imon\\Downloads\\lews-fixed-clean-no-leakage (1)\\lews-updated-live-map\\backend\\data\\raw\\Global_Landslide_Catalog_Export.csv",
+  "raw_shape": [
+    11033,
+    31
+  ],
+  "steps": {
+    "1_drop_near_empty_columns": {
+      "dropped": {
+        "notes": "97.1% missing",
+        "storm_name": "94.8% missing",
+        "photo_link": "86.4% missing",
+        "event_time": "100.0% missing"
+      },
+      "note": "event_time is not in the report's file; dropped because it is 100% empty",
+      "columns": "31 -> 27"
+    },
+    "2_drop_test_rows": {
+      "dropped_rows": 90,
+      "test_rows_years": "2007-2014",
+      "test_rows_deaths": 215,
+      "rows": "11033 -> 10943",
+      "kept_free_text_import_source": [
+        "Included as a subset of an article, more information may be found somewhere else"
+      ]
+    },
+    "3_keep_missing_as_missing": {
+      "imputed_cells": 0,
+      "missing_after_cleaning": {
+        "source_link": {
+          "rows": 845,
+          "pct": 7.7
+        },
+        "event_description": {
+          "rows": 862,
+          "pct": 7.9
+        },
+        "location_description": {
+          "rows": 102,
+          "pct": 0.9
+        },
+        "location_accuracy": {
+          "rows": 2,
+          "pct": 0.0
+        },
+        "landslide_category": {
+          "rows": 1,
+          "pct": 0.0
+        },
+        "landslide_trigger": {
+          "rows": 23,
+          "pct": 0.2
+        },
+        "landslide_size": {
+          "rows": 9,
+          "pct": 0.1
+        },
+        "landslide_setting": {
+          "rows": 69,
+          "pct": 0.6
+        },
+        "fatality_count": {
+          "rows": 1354,
+          "pct": 12.4
+        },
+        "injury_count": {
+          "rows": 5599,
+          "pct": 51.2
+        },
+        "event_import_source": {
+          "rows": 1563,
+          "pct": 14.3
+        },
+        "event_import_id": {
+          "rows": 1562,
+          "pct": 14.3
+        },
+        "country_name": {
+          "rows": 1562,
+          "pct": 14.3
+        },
+        "country_code": {
+          "rows": 1562,
+          "pct": 14.3
+        },
+        "admin_division_name": {
+          "rows": 1630,
+          "pct": 14.9
+        },
+        "admin_division_population": {
+          "rows": 1562,
+          "pct": 14.3
+        },
+        "gazeteer_closest_point": {
+          "rows": 1562,
+          "pct": 14.3
+        },
+        "gazeteer_distance": {
+          "rows": 1562,
+          "pct": 14.3
+        },
+        "submitted_date": {
+          "rows": 10,
+          "pct": 0.1
+        },
+        "created_date": {
+          "rows": 1,
+          "pct": 0.0
+        }
+      }
+    },
+    "4_keep_colocated_and_repeated_links": {
+      "removed_rows": 0,
+      "colocated_rows": 64,
+      "colocated_groups": 31,
+      "colocated_rows_also_same_title": 48,
+      "same_title_extra_copies": 24,
+      "repeated_source_links": 1870,
+      "non_missing_source_links": 10098,
+      "review_file": "glc_same_title_copies.csv"
+    }
+  },
+  "clean_shape": [
+    10943,
+    27
+  ],
+  "date_range": [
+    "1988-11-07 00:00:00",
+    "2017-09-28 19:36:00"
+  ],
+  "events_per_year": {
+    "1988": 1,
+    "1993": 1,
+    "1995": 1,
+    "1996": 2,
+    "1997": 10,
+    "1998": 12,
+    "2003": 2,
+    "2004": 1,
+    "2005": 2,
+    "2006": 13,
+    "2007": 402,
+    "2008": 547,
+    "2009": 414,
+    "2010": 1519,
+    "2011": 1317,
+    "2012": 786,
+    "2013": 1112,
+    "2014": 1022,
+    "2015": 1341,
+    "2016": 1183,
+    "2017": 1255
+  },
+  "category_before_after": {
+    "landslide": {
+      "before": 7648,
+      "after": 7579,
+      "removed": 69
+    },
+    "mudslide": {
+      "before": 2100,
+      "after": 2083,
+      "removed": 17
+    },
+    "rock_fall": {
+      "before": 671,
+      "after": 670,
+      "removed": 1
+    },
+    "complex": {
+      "before": 232,
+      "after": 229,
+      "removed": 3
+    },
+    "debris_flow": {
+      "before": 194,
+      "after": 194,
+      "removed": 0
+    },
+    "other": {
+      "before": 68,
+      "after": 68,
+      "removed": 0
+    },
+    "unknown": {
+      "before": 38,
+      "after": 38,
+      "removed": 0
+    },
+    "riverbank_collapse": {
+      "before": 37,
+      "after": 37,
+      "removed": 0
+    },
+    "snow_avalanche": {
+      "before": 15,
+      "after": 15,
+      "removed": 0
+    },
+    "translational_slide": {
+      "before": 9,
+      "after": 9,
+      "removed": 0
+    },
+    "lahar": {
+      "before": 7,
+      "after": 7,
+      "removed": 0
+    },
+    "earth_flow": {
+      "before": 7,
+      "after": 7,
+      "removed": 0
+    },
+    "creep": {
+      "before": 5,
+      "after": 5,
+      "removed": 0
+    },
+    "(missing)": {
+      "before": 1,
+      "after": 1,
+      "removed": 0
+    },
+    "topple": {
+      "before": 1,
+      "after": 1,
+      "removed": 0
+    }
+  },
+  "impact_raw": {
+    "deaths": 31061,
+    "injuries": 4029,
+    "known_fatality_rows": 9648,
+    "fatal_share_pct": 25.3
+  },
+  "impact_clean": {
+    "deaths": 30846,
+    "injuries": 4023,
+    "known_fatality_rows": 9589,
+    "fatal_share_pct": 25.2
+  },
+  "country_code_NA_kept_as_namibia": 2,
+  "vs_report": {
+    "raw rows": {
+      "report": 11010,
+      "this_file": 11033,
+      "match": false
+    },
+    "raw columns": {
+      "report": 30,
+      "this_file": 31,
+      "match": false
+    },
+    "test rows dropped": {
+      "report": 90,
+      "this_file": 90,
+      "match": true
+    },
+    "clean rows": {
+      "report": 10920,
+      "this_file": 10943,
+      "match": false
+    },
+    "clean columns": {
+      "report": 27,
+      "this_file": 27,
+      "match": true
+    },
+    "events before 2007": {
+      "report": 45,
+      "this_file": 45,
+      "match": true
+    },
+    "known fatality count rows": {
+      "report": 9567,
+      "this_file": 9589,
+      "match": false
+    },
+    "fatal share %": {
+      "report": 25.2,
+      "this_file": 25.2,
+      "match": true
+    },
+    "deaths (clean)": {
+      "report": 30816,
+      "this_file": 30846,
+      "match": false
+    },
+    "injuries (clean)": {
+      "report": 4023,
+      "this_file": 4023,
+      "match": true
+    },
+    "deaths (raw)": {
+      "report": 31031,
+      "this_file": 31061,
+      "match": false
+    },
+    "injuries (raw)": {
+      "report": 4029,
+      "this_file": 4029,
+      "match": true
+    },
+    "rows missing country_name": {
+      "report": "1,552-1,554",
+      "this_file": 1562,
+      "match": false
+    },
+    "rows missing country_code": {
+      "report": "1,552-1,554",
+      "this_file": 1562,
+      "match": false
+    },
+    "repeated source links": {
+      "report": 2715,
+      "this_file": 1870,
+      "match": false
+    },
+    "co-located rows": {
+      "report": 10,
+      "this_file": 64,
+      "match": false
+    }
+  },
+  "round_trip_check": "glc_clean.csv re-read equals the cleaned frame exactly"
+}

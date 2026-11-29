@@ -1,0 +1,55 @@
+# =============================================================================
+# Landslide Early Warning System (LEWS) — Backend dependencies
+# =============================================================================
+# Target interpreter: Python 3.13 (Windows / Linux / macOS, CPU-only)
+#
+# INSTALL (no virtualenv, global install as requested):
+#
+#   Windows:
+#     py -3.13 -m pip install --upgrade pip
+#     py -3.13 -m pip install -r backend/requirements.txt
+#
+#   Linux / macOS:
+#     python3.13 -m pip install --upgrade pip
+#     python3.13 -m pip install -r backend/requirements.txt
+#
+# If `torch` fails to find a wheel on your platform, install the CPU build
+# explicitly first, then re-run the line above:
+#
+#     py -3.13 -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+#
+# All versions below ship prebuilt cp313 wheels — no compiler needed.
+# =============================================================================
+
+# ---- Web framework / ASGI ----
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.4
+python-dotenv==1.0.1
+
+# ---- HTTP clients (external APIs: OpenWeather, Open-Meteo, CDSE, Bhuvan) ----
+httpx==0.28.1
+aiohttp==3.11.11
+requests==2.32.3
+
+# ---- Data / numerics ----
+numpy==2.2.1
+pandas==2.2.3
+scikit-learn==1.6.0
+joblib==1.4.2
+
+# ---- Deep learning (CPU) — PINN / CNN-1D / RNN-LSTM / CNN-2D ----
+torch==2.6.0
+
+# ---- Satellite patch decoding (Sentinel-1 PNG/TIFF crops from CDSE) ----
+Pillow==11.1.0
+
+# ---- Alerts ----
+twilio==9.4.1
+
+# ---- Class balancing for the time-series precursor dataset (SMOTE) ----
+imbalanced-learn==0.13.0
+
+# ---- Catalog fatality-risk model (second Risk Map tab; TreeSHAP drivers) ----
+xgboost==3.4.1

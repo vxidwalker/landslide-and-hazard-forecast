@@ -1,0 +1,110 @@
+{
+  "input": "C:\\Users\\Imon\\Downloads\\lews-fixed-clean-no-leakage (1)\\lews-updated-live-map\\backend\\data\\processed\\glc_clean.csv",
+  "rows": 10943,
+  "reference_years": [
+    2010,
+    2015
+  ],
+  "population_before": {
+    "missing": 1562,
+    "zero": 1102
+  },
+  "country": {
+    "k": 1,
+    "holdout_scores": {
+      "1": {
+        "accuracy_pct": 97.84
+      },
+      "3": {
+        "accuracy_pct": 97.7
+      },
+      "5": {
+        "accuracy_pct": 97.19
+      },
+      "10": {
+        "accuracy_pct": 96.4
+      },
+      "20": {
+        "accuracy_pct": 94.38
+      }
+    },
+    "fit_rows": 5692,
+    "holdout_rows": 1389,
+    "filled_rows": 1562,
+    "filled_by_year": {
+      "2007": 5,
+      "2010": 1,
+      "2012": 1,
+      "2014": 1,
+      "2015": 13,
+      "2016": 286,
+      "2017": 1255
+    },
+    "nearest_reference_distance": {
+      "median_km": 9.1,
+      "p90_km": 65.6,
+      "max_km": 2282.9,
+      "over_100km": 82
+    }
+  },
+  "population": {
+    "k": 1,
+    "holdout_scores": {
+      "1": {
+        "median_abs_log10_error": 0.0,
+        "within_factor_2_pct": 73.0,
+        "exact_pct": 58.4
+      },
+      "3": {
+        "median_abs_log10_error": 0.004,
+        "within_factor_2_pct": 68.3,
+        "exact_pct": 49.6
+      },
+      "5": {
+        "median_abs_log10_error": 0.109,
+        "within_factor_2_pct": 63.2,
+        "exact_pct": 41.3
+      },
+      "10": {
+        "median_abs_log10_error": 0.2,
+        "within_factor_2_pct": 59.9,
+        "exact_pct": 26.8
+      },
+      "20": {
+        "median_abs_log10_error": 0.284,
+        "within_factor_2_pct": 51.9,
+        "exact_pct": 19.2
+      }
+    },
+    "fit_rows": 5071,
+    "holdout_rows": 1263,
+    "filled_rows": 2664,
+    "filled_missing": 0,
+    "filled_zero": 0,
+    "filled_by_year": {
+      "2006": 1,
+      "2007": 75,
+      "2008": 95,
+      "2009": 57,
+      "2010": 211,
+      "2011": 122,
+      "2012": 85,
+      "2013": 126,
+      "2014": 92,
+      "2015": 127,
+      "2016": 418,
+      "2017": 1255
+    },
+    "nearest_reference_distance": {
+      "median_km": 21.4,
+      "p90_km": 178.6,
+      "max_km": 2282.9,
+      "over_100km": 471
+    }
+  },
+  "after": {
+    "country_missing": 0,
+    "population_missing": 0
+  },
+  "output": "C:\\Users\\Imon\\Downloads\\lews-fixed-clean-no-leakage (1)\\lews-updated-live-map\\backend\\data\\processed\\glc_model_ready.csv"
+}

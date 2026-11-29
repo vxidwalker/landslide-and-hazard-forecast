@@ -1,0 +1,51 @@
+{
+  "type": "FeatureCollection",
+  "name": "NER_India_BoundingBox",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "North Eastern Region India",
+        "min_lat": 22.5,
+        "max_lat": 29.0,
+        "min_lon": 89.0,
+        "max_lon": 97.5,
+        "source": "LEWS project config + regional coverage",
+        "dem_recommendation": "NASADEM / SRTM GL1 via OpenTopography or LP DAAC"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              89.0,
+              22.5
+            ],
+            [
+              97.5,
+              22.5
+            ],
+            [
+              97.5,
+              29.0
+            ],
+            [
+              89.0,
+              29.0
+            ],
+            [
+              89.0,
+              22.5
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

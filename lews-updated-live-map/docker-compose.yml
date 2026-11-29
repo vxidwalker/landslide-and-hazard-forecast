@@ -1,0 +1,56 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file: ./backend/.env
+    environment:
+      # Must list the frontend origin explicitly: `allow_origins=["*"]` together
+      # with `allow_credentials=True` is rejected by browsers.
+      - CORS_ORIGINS=http://localhost,http://localhost:3000,http://127.0.0.1
+    volumes:
+      - ./backend/data:/app/data
+    networks:
+      - landslide-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=5).status==200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Same-origin paths: nginx in the frontend image proxies them to the
+        # backend container, so no CORS preflight and no hardcoded host.
+        REACT_APP_API_URL: /api/v1
+        REACT_APP_WEBSOCKET_URL: /ws
+    ports:
+      # nginx:alpine serves on 80 inside the container. The old mapping was
+      # 3000:3000, which pointed at a port nothing listened on.
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - landslide-network
+    restart: unless-stopped
+
+# NOTE: the postgres and redis services were removed.
+#
+# Nothing in the backend imports psycopg, sqlalchemy or redis — a grep over
+# backend/ returns no matches. They were started on every `docker compose up`,
+# held a `depends_on` that delayed backend startup, and published 5432 and 6379
+# with default credentials for no reason.
+#
+# Alerts, settings and field reports persist to JSON under ./backend/data
+# (mounted above), which is what makes them survive a restart. If a real
+# database is introduced later, add the service back together with the code
+# that uses it.
+
+networks:
+  landslide-network:
+    driver: bridge

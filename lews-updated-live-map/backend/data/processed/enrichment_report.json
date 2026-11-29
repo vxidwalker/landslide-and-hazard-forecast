@@ -1,0 +1,112 @@
+{
+  "datasets": {
+    "temporal": {
+      "rows": 300,
+      "coverage": {
+        "vegetation_cover": 0.987,
+        "ndvi": 0.987,
+        "slope_angle_deg": 1.0,
+        "elevation_m": 1.0,
+        "relief_m": 1.0,
+        "soil_moisture_deep": 1.0,
+        "s1_vv_db": 0.377,
+        "s1_vh_db": 0.377
+      },
+      "s1_available_share": 0.377,
+      "ranges": {
+        "vegetation_cover": [
+          0.007,
+          1.0
+        ],
+        "ndvi": [
+          0.105,
+          0.929
+        ],
+        "slope_angle_deg": [
+          0.65,
+          47.97
+        ],
+        "elevation_m": [
+          9.0,
+          4439.0
+        ],
+        "relief_m": [
+          6.0,
+          1387.0
+        ],
+        "soil_moisture_deep": [
+          0.176,
+          0.516
+        ],
+        "s1_vv_db": [
+          -10.411,
+          -3.979
+        ],
+        "s1_vh_db": [
+          -16.905,
+          -11.055
+        ]
+      },
+      "ndvi_age_days_median": 34.0
+    },
+    "forecast": {
+      "rows": 3000,
+      "coverage": {
+        "vegetation_cover": 0.974,
+        "ndvi": 0.974,
+        "slope_angle_deg": 1.0,
+        "elevation_m": 1.0,
+        "relief_m": 1.0,
+        "soil_moisture_deep": 1.0,
+        "s1_vv_db": 0.352,
+        "s1_vh_db": 0.352
+      },
+      "s1_available_share": 0.352,
+      "ranges": {
+        "vegetation_cover": [
+          0.007,
+          1.0
+        ],
+        "ndvi": [
+          0.105,
+          0.941
+        ],
+        "slope_angle_deg": [
+          0.41,
+          47.97
+        ],
+        "elevation_m": [
+          9.0,
+          4439.0
+        ],
+        "relief_m": [
+          6.0,
+          1387.0
+        ],
+        "soil_moisture_deep": [
+          0.169,
+          0.517
+        ],
+        "s1_vv_db": [
+          -9.72,
+          -3.979
+        ],
+        "s1_vh_db": [
+          -17.076,
+          -10.681
+        ]
+      },
+      "ndvi_age_days_median": 32.0
+    }
+  },
+  "cnn2d_patches": {
+    "n": 113,
+    "positives": 57
+  },
+  "dropped_placeholders": [
+    "proximity_to_water",
+    "soil_type_gravel",
+    "soil_type_sand",
+    "soil_type_silt"
+  ]
+}

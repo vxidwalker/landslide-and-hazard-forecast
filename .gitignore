@@ -1,0 +1,14 @@
+# Local tooling and editor state
+.claude/
+.vscode/
+dev-tools/
+
+# Office lock files and OS clutter
+~$*
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Secrets anywhere in the tree (the app's own rules are in lews-updated-live-map/.gitignore)
+.env
+!.env.example

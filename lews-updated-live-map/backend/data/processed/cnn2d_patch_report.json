@@ -1,0 +1,36 @@
+{
+  "events": 901,
+  "no_event_image": 368,
+  "no_quiet_image": 156,
+  "pairs": 377,
+  "requests": 1675,
+  "pairs_kept": 376,
+  "pairs_sharing_an_image_dropped": 1,
+  "patches": 752,
+  "by_source": {
+    "regional": 193,
+    "ner": 183
+  },
+  "years_event": {
+    "2014": 4,
+    "2015": 95,
+    "2016": 102,
+    "2017": 175
+  },
+  "years_quiet": {
+    "2014": 11,
+    "2015": 130,
+    "2016": 137,
+    "2017": 98
+  },
+  "quiet_dates_up_to": "2017-09-28",
+  "minutes": 14.5,
+  "reference_images": {
+    "done": 376,
+    "with_reference": 251,
+    "requests": 399,
+    "minutes": 5.5,
+    "pairs_with_reference": 251,
+    "samples_with_reference": 502
+  }
+}

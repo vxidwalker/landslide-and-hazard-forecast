@@ -1,0 +1,44 @@
+{
+  "region": "North Eastern Region, India",
+  "bbox": {
+    "west": 89.0,
+    "south": 22.5,
+    "east": 97.5,
+    "north": 29.0
+  },
+  "crs": "EPSG:4326",
+  "nasa_products": [
+    {
+      "name": "NASADEM",
+      "resolution": "1 arc-second (~30m)",
+      "provider": "NASA LP DAAC / OpenTopography",
+      "opentopo_demtype": "NASADEM",
+      "notes": "Modernized SRTM; preferred for slope/elevation features"
+    },
+    {
+      "name": "SRTM GL3",
+      "resolution": "3 arc-second (~90m)",
+      "opentopo_demtype": "SRTMGL3"
+    },
+    {
+      "name": "SRTM15+",
+      "resolution": "15 arc-second",
+      "opentopo_demtype": "SRTM15Plus",
+      "notes": "Coarser global topo+bathy; smaller download for full NER"
+    }
+  ],
+  "download_url_template": "https://portal.opentopography.org/API/globaldem?demtype={demtype}&south={south}&north={north}&west={west}&east={east}&outputFormat=GTiff&API_Key=YOUR_KEY",
+  "unified_training_csv": "landslide_unified.csv",
+  "feature_columns": [
+    "rainfall_mm",
+    "slope_angle_deg",
+    "soil_saturation",
+    "vegetation_cover",
+    "earthquake_activity",
+    "proximity_to_water",
+    "soil_type_gravel",
+    "soil_type_sand",
+    "soil_type_silt"
+  ],
+  "target_column": "landslide_occurred"
+}

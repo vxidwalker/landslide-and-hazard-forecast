@@ -1,0 +1,20 @@
+{
+  "inventory_unique": 11311,
+  "kaggle_rows": 2000,
+  "unified_rows": 13311,
+  "positive": 12311,
+  "negative": 1000,
+  "with_coords": 11311,
+  "with_features": 2000,
+  "states": {
+    "Mizoram": 2587,
+    "Nagaland": 1788,
+    "West Bengal": 1711,
+    "Manipur": 1590,
+    "Arunachal Pradesh": 1199,
+    "Meghalaya": 915,
+    "Assam": 751,
+    "Sikkim": 680,
+    "Tripura": 90
+  }
+}

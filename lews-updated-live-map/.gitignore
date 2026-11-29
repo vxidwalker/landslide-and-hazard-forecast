@@ -1,0 +1,53 @@
+# ---- Secrets ----------------------------------------------------------------
+# .env holds the CDSE, OpenWeather, Twilio and Bhuvan credentials and the alert
+# phone number. Never commit it: copy .env.example and fill in your own keys.
+.env
+*.env
+!.env.example
+!**/.env.example
+
+# ---- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Node -------------------------------------------------------------------
+node_modules/
+frontend/build/
+npm-debug.log*
+yarn-error.log*
+
+# ---- Generated data ---------------------------------------------------------
+# The current model packages (model.pkg, glc_fatality.pkg, regional_forecast.pkg)
+# and metrics.json are committed so a fresh clone runs; older backups stay local.
+backend/data/models/*.pre-*.pkg
+backend/data/models/*backup*.pkg
+backend/data/models/*.pre-*.json
+backend/data/models/*backup*.json
+# API-fetch caches and the Sentinel-1 image cache are rebuilt on demand
+# (risk_index.db and data/cache/*.db exceed GitHub's 100 MB file limit).
+backend/data/satellite_cache/
+backend/data/cache/
+backend/data/processed/risk_index.db*
+backend/data/processed/*.tmp
+backend/data/processed/temporal_cache.json
+backend/data/processed/forecast_cache.json
+backend/data/processed/*.pre-*.csv
+# Runtime stores (alerts, settings, field reports, live scan output) are instance state.
+backend/data/processed/alert_log*.json
+backend/data/processed/settings.json
+backend/data/processed/field_reports*.json
+backend/data/processed/district_live.json
+backend/data/processed/district_scores.npz
+backend/data/processed/regional_live_*.json
+
+# ---- Editors / OS -----------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+.idea/

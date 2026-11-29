@@ -1,0 +1,109 @@
+========================================================================
+UNIFIED LANDSLIDE DATASET REPORT
+Field-validated NER inventory + Kaggle synthetic features
+========================================================================
+
+1. SOURCE DATASETS
+----------------------------------------
+  A) landslide_events.csv  (Field-validated inventory)
+     Raw size / lines     : 22 MB / ~48,516 lines
+     Unique events kept  : 11,311
+     Has lat/lon          : YES
+     Has ML feature cols  : NO (metadata only)
+     Label                : landslide_occurred = 1 for all
+
+  B) kaggle_dataset.csv  (Synthetic)
+     Rows                 : 2,000
+     Landslide=1 / =0     : 1000 / 1000
+     Has lat/lon          : NO
+     Features             : Rainfall_mm, Slope_Angle, Soil_Saturation,
+                            Vegetation_Cover, Earthquake_Activity,
+                            Proximity_to_Water, soil type one-hots
+
+2. UNIFIED DATASET
+----------------------------------------
+  Total rows             : 13,311
+  From inventory         : 11,311
+  From kaggle            : 2,000
+  Positive (landslide=1) : 12,311
+  Negative (landslide=0) : 1,000
+  With coordinates       : 11,311
+  With ML features       : 2,000
+
+3. UNIFIED SCHEMA
+----------------------------------------
+  - source
+  - slide_no
+  - state
+  - district
+  - slide_name
+  - location
+  - latitude
+  - longitude
+  - material
+  - movement
+  - history
+  - landslide_occurred
+  - rainfall_mm
+  - slope_angle_deg
+  - soil_saturation
+  - vegetation_cover
+  - earthquake_activity
+  - proximity_to_water
+  - soil_type_gravel
+  - soil_type_sand
+  - soil_type_silt
+
+4. INVENTORY — TOP STATES
+----------------------------------------
+  Mizoram                        2587
+  Nagaland                       1788
+  West Bengal                    1711
+  Manipur                        1590
+  Arunachal Pradesh              1199
+  Meghalaya                       915
+  Assam                           751
+  Sikkim                          680
+  Tripura                          90
+
+5. MATERIAL / SOIL
+----------------------------------------
+  Debris                         7299
+  Rock                           2957
+  Earth                           545
+  Silt                            522
+  Gravel                          517
+  Unknown                         516
+  Sand                            483
+  Soil                            445
+  rock                             12
+  soil                              8
+  debris                            7
+
+6. KAGGLE FEATURE RANGES
+----------------------------------------
+  rainfall_mm            min=  50.036  mean= 176.688  max= 299.919
+  slope_angle_deg        min=   5.004  mean=  29.985  max=  59.967
+  soil_saturation        min=   0.001  mean=   0.540  max=   0.999
+  vegetation_cover       min=   0.100  mean=   0.523  max=   1.000
+  earthquake_activity    min=   0.002  mean=   3.605  max=   6.499
+  proximity_to_water     min=   0.001  mean=   1.002  max=   2.000
+
+7. NOTES
+----------------------------------------
+  - Inventory CSV was malformed (triple-duplicated space-padded cells).
+    Deduplicated on (lat, lon, slide_no).
+  - Inventory = spatial truth (where slides happened).
+  - Kaggle = balanced feature/label set for supervised ML.
+  - Unified file preserves both; train on kaggle features,
+    use inventory for GIS / high-risk maps / validation.
+  - To fully geo-feature the inventory, enrich each (lat,lon)
+    with weather + DEM slope via external APIs.
+
+8. OUTPUT FILES
+----------------------------------------
+  /home/workdir/artifacts/landslide-ews/landslide-early-warning-system/backend/data/processed/unified_landslide_dataset.csv
+  /home/workdir/artifacts/landslide-ews/landslide-early-warning-system/backend/data/processed/inventory_cleaned.csv
+  /home/workdir/artifacts/unified_landslide_dataset.csv
+  /home/workdir/artifacts/inventory_cleaned.csv
+========================================================================

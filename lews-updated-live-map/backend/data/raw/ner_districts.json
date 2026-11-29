@@ -1,0 +1,199 @@
+{
+  "_comment": "North Eastern Region administrative hierarchy. District centroids are the district HQ town coordinates. radius_km is the nominal assessment footprint drawn on the map (~5 km).",
+  "default_radius_km": 5,
+  "states": [
+    {
+      "name": "Sikkim",
+      "code": "SK",
+      "center": [27.33, 88.51],
+      "districts": [
+        {"name": "Gangtok", "hq": "Gangtok", "lat": 27.3314, "lon": 88.6138},
+        {"name": "Mangan", "hq": "Mangan", "lat": 27.5086, "lon": 88.5222},
+        {"name": "Namchi", "hq": "Namchi", "lat": 27.1667, "lon": 88.3500},
+        {"name": "Gyalshing", "hq": "Gyalshing", "lat": 27.2833, "lon": 88.2600},
+        {"name": "Pakyong", "hq": "Pakyong", "lat": 27.2339, "lon": 88.5953},
+        {"name": "Soreng", "hq": "Soreng", "lat": 27.1833, "lon": 88.2333}
+      ]
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "code": "AR",
+      "center": [28.05, 94.50],
+      "districts": [
+        {"name": "Tawang", "hq": "Tawang", "lat": 27.5860, "lon": 91.8590},
+        {"name": "West Kameng", "hq": "Bomdila", "lat": 27.2647, "lon": 92.4159},
+        {"name": "East Kameng", "hq": "Seppa", "lat": 27.2833, "lon": 92.9167},
+        {"name": "Pakke-Kessang", "hq": "Lemmi", "lat": 27.1500, "lon": 92.8000},
+        {"name": "Papum Pare", "hq": "Yupia", "lat": 27.1500, "lon": 93.7000},
+        {"name": "Itanagar Capital Complex", "hq": "Itanagar", "lat": 27.0844, "lon": 93.6053},
+        {"name": "Kra Daadi", "hq": "Jamin", "lat": 27.9500, "lon": 93.5000},
+        {"name": "Kurung Kumey", "hq": "Koloriang", "lat": 28.1167, "lon": 93.2333},
+        {"name": "Lower Subansiri", "hq": "Ziro", "lat": 27.5447, "lon": 93.8311},
+        {"name": "Kamle", "hq": "Raga", "lat": 27.8000, "lon": 94.0000},
+        {"name": "Upper Subansiri", "hq": "Daporijo", "lat": 27.9833, "lon": 94.2167},
+        {"name": "West Siang", "hq": "Aalo", "lat": 28.1600, "lon": 94.8000},
+        {"name": "Lepa Rada", "hq": "Basar", "lat": 27.9900, "lon": 94.6900},
+        {"name": "Shi Yomi", "hq": "Tato", "lat": 28.5000, "lon": 94.4000},
+        {"name": "Siang", "hq": "Boleng", "lat": 28.3000, "lon": 94.9000},
+        {"name": "East Siang", "hq": "Pasighat", "lat": 28.0667, "lon": 95.3333},
+        {"name": "Upper Siang", "hq": "Yingkiong", "lat": 28.6333, "lon": 95.0167},
+        {"name": "Dibang Valley", "hq": "Anini", "lat": 28.8000, "lon": 95.9000},
+        {"name": "Lower Dibang Valley", "hq": "Roing", "lat": 28.1400, "lon": 95.8400},
+        {"name": "Lohit", "hq": "Tezu", "lat": 27.9200, "lon": 96.1600},
+        {"name": "Anjaw", "hq": "Hawai", "lat": 27.8500, "lon": 96.8000},
+        {"name": "Namsai", "hq": "Namsai", "lat": 27.6600, "lon": 95.8700},
+        {"name": "Changlang", "hq": "Changlang", "lat": 27.1300, "lon": 95.7300},
+        {"name": "Tirap", "hq": "Khonsa", "lat": 27.0000, "lon": 95.5700},
+        {"name": "Longding", "hq": "Longding", "lat": 26.8700, "lon": 95.3300}
+      ]
+    },
+    {
+      "name": "Assam",
+      "code": "AS",
+      "center": [26.20, 92.94],
+      "districts": [
+        {"name": "Kamrup Metropolitan", "hq": "Guwahati", "lat": 26.1445, "lon": 91.7362},
+        {"name": "Kamrup", "hq": "Amingaon", "lat": 26.2000, "lon": 91.4000},
+        {"name": "Dima Hasao", "hq": "Haflong", "lat": 25.1667, "lon": 93.0167},
+        {"name": "Karbi Anglong", "hq": "Diphu", "lat": 25.8400, "lon": 93.4300},
+        {"name": "West Karbi Anglong", "hq": "Hamren", "lat": 25.9500, "lon": 92.6000},
+        {"name": "Cachar", "hq": "Silchar", "lat": 24.8333, "lon": 92.7789},
+        {"name": "Hailakandi", "hq": "Hailakandi", "lat": 24.6833, "lon": 92.5667},
+        {"name": "Karimganj", "hq": "Karimganj", "lat": 24.8697, "lon": 92.3592},
+        {"name": "Nagaon", "hq": "Nagaon", "lat": 26.3500, "lon": 92.6833},
+        {"name": "Hojai", "hq": "Hojai", "lat": 26.0000, "lon": 92.8500},
+        {"name": "Morigaon", "hq": "Morigaon", "lat": 26.2500, "lon": 92.3400},
+        {"name": "Sonitpur", "hq": "Tezpur", "lat": 26.6333, "lon": 92.8000},
+        {"name": "Biswanath", "hq": "Biswanath Chariali", "lat": 26.7200, "lon": 93.1500},
+        {"name": "Darrang", "hq": "Mangaldoi", "lat": 26.4400, "lon": 92.0300},
+        {"name": "Udalguri", "hq": "Udalguri", "lat": 26.7500, "lon": 92.1000},
+        {"name": "Baksa", "hq": "Mushalpur", "lat": 26.7000, "lon": 91.2000},
+        {"name": "Nalbari", "hq": "Nalbari", "lat": 26.4400, "lon": 91.4400},
+        {"name": "Barpeta", "hq": "Barpeta", "lat": 26.3200, "lon": 91.0000},
+        {"name": "Bongaigaon", "hq": "Bongaigaon", "lat": 26.4800, "lon": 90.5500},
+        {"name": "Chirang", "hq": "Kajalgaon", "lat": 26.6000, "lon": 90.4000},
+        {"name": "Kokrajhar", "hq": "Kokrajhar", "lat": 26.4000, "lon": 90.2700},
+        {"name": "Dhubri", "hq": "Dhubri", "lat": 26.0200, "lon": 89.9800},
+        {"name": "South Salmara-Mankachar", "hq": "Hatsingimari", "lat": 25.8000, "lon": 89.9000},
+        {"name": "Goalpara", "hq": "Goalpara", "lat": 26.1700, "lon": 90.6200},
+        {"name": "Golaghat", "hq": "Golaghat", "lat": 26.5200, "lon": 93.9600},
+        {"name": "Jorhat", "hq": "Jorhat", "lat": 26.7500, "lon": 94.2200},
+        {"name": "Majuli", "hq": "Garamur", "lat": 26.9500, "lon": 94.1700},
+        {"name": "Sivasagar", "hq": "Sivasagar", "lat": 26.9800, "lon": 94.6400},
+        {"name": "Charaideo", "hq": "Sonari", "lat": 27.0000, "lon": 95.0200},
+        {"name": "Dibrugarh", "hq": "Dibrugarh", "lat": 27.4728, "lon": 94.9120},
+        {"name": "Tinsukia", "hq": "Tinsukia", "lat": 27.4900, "lon": 95.3600},
+        {"name": "Lakhimpur", "hq": "North Lakhimpur", "lat": 27.2300, "lon": 94.1000},
+        {"name": "Dhemaji", "hq": "Dhemaji", "lat": 27.4800, "lon": 94.5800}
+      ]
+    },
+    {
+      "name": "Meghalaya",
+      "code": "ML",
+      "center": [25.55, 91.30],
+      "districts": [
+        {"name": "East Khasi Hills", "hq": "Shillong", "lat": 25.5788, "lon": 91.8933},
+        {"name": "West Khasi Hills", "hq": "Nongstoin", "lat": 25.5200, "lon": 91.2600},
+        {"name": "South West Khasi Hills", "hq": "Mawkyrwat", "lat": 25.3000, "lon": 91.3000},
+        {"name": "Eastern West Khasi Hills", "hq": "Mairang", "lat": 25.5600, "lon": 91.6300},
+        {"name": "Ri Bhoi", "hq": "Nongpoh", "lat": 25.9000, "lon": 91.8800},
+        {"name": "West Jaintia Hills", "hq": "Jowai", "lat": 25.4500, "lon": 92.2000},
+        {"name": "East Jaintia Hills", "hq": "Khliehriat", "lat": 25.3600, "lon": 92.3600},
+        {"name": "West Garo Hills", "hq": "Tura", "lat": 25.5140, "lon": 90.2170},
+        {"name": "East Garo Hills", "hq": "Williamnagar", "lat": 25.5000, "lon": 90.6200},
+        {"name": "North Garo Hills", "hq": "Resubelpara", "lat": 25.8800, "lon": 90.6300},
+        {"name": "South Garo Hills", "hq": "Baghmara", "lat": 25.1900, "lon": 90.6300},
+        {"name": "South West Garo Hills", "hq": "Ampati", "lat": 25.4500, "lon": 89.9500}
+      ]
+    },
+    {
+      "name": "Nagaland",
+      "code": "NL",
+      "center": [26.00, 94.30],
+      "districts": [
+        {"name": "Kohima", "hq": "Kohima", "lat": 25.6747, "lon": 94.1100},
+        {"name": "Dimapur", "hq": "Dimapur", "lat": 25.9063, "lon": 93.7278},
+        {"name": "Chumoukedima", "hq": "Chumoukedima", "lat": 25.8300, "lon": 93.8200},
+        {"name": "Niuland", "hq": "Niuland", "lat": 25.8000, "lon": 94.0000},
+        {"name": "Mokokchung", "hq": "Mokokchung", "lat": 26.3200, "lon": 94.5200},
+        {"name": "Tuensang", "hq": "Tuensang", "lat": 26.2800, "lon": 94.8300},
+        {"name": "Mon", "hq": "Mon", "lat": 26.7200, "lon": 95.0900},
+        {"name": "Wokha", "hq": "Wokha", "lat": 26.1000, "lon": 94.2600},
+        {"name": "Zunheboto", "hq": "Zunheboto", "lat": 26.0100, "lon": 94.5200},
+        {"name": "Phek", "hq": "Phek", "lat": 25.6700, "lon": 94.4700},
+        {"name": "Peren", "hq": "Peren", "lat": 25.5200, "lon": 93.7300},
+        {"name": "Kiphire", "hq": "Kiphire", "lat": 25.9000, "lon": 94.7900},
+        {"name": "Longleng", "hq": "Longleng", "lat": 26.4200, "lon": 94.8300},
+        {"name": "Noklak", "hq": "Noklak", "lat": 26.2000, "lon": 95.0200},
+        {"name": "Shamator", "hq": "Shamator", "lat": 26.0500, "lon": 94.9500},
+        {"name": "Tseminyu", "hq": "Tseminyu", "lat": 25.9000, "lon": 94.1000}
+      ]
+    },
+    {
+      "name": "Manipur",
+      "code": "MN",
+      "center": [24.75, 93.90],
+      "districts": [
+        {"name": "Imphal West", "hq": "Lamphelpat", "lat": 24.8000, "lon": 93.9000},
+        {"name": "Imphal East", "hq": "Porompat", "lat": 24.8000, "lon": 94.0000},
+        {"name": "Bishnupur", "hq": "Bishnupur", "lat": 24.6300, "lon": 93.7700},
+        {"name": "Thoubal", "hq": "Thoubal", "lat": 24.6400, "lon": 94.0100},
+        {"name": "Kakching", "hq": "Kakching", "lat": 24.5000, "lon": 93.9800},
+        {"name": "Churachandpur", "hq": "Churachandpur", "lat": 24.3300, "lon": 93.6800},
+        {"name": "Pherzawl", "hq": "Pherzawl", "lat": 24.3000, "lon": 93.1500},
+        {"name": "Chandel", "hq": "Chandel", "lat": 24.3200, "lon": 94.0100},
+        {"name": "Tengnoupal", "hq": "Tengnoupal", "lat": 24.4000, "lon": 94.1500},
+        {"name": "Ukhrul", "hq": "Ukhrul", "lat": 25.0500, "lon": 94.3600},
+        {"name": "Kamjong", "hq": "Kamjong", "lat": 24.9000, "lon": 94.5000},
+        {"name": "Senapati", "hq": "Senapati", "lat": 25.2700, "lon": 94.0300},
+        {"name": "Kangpokpi", "hq": "Kangpokpi", "lat": 25.1300, "lon": 93.9500},
+        {"name": "Tamenglong", "hq": "Tamenglong", "lat": 24.9800, "lon": 93.5000},
+        {"name": "Noney", "hq": "Noney", "lat": 24.8300, "lon": 93.5000},
+        {"name": "Jiribam", "hq": "Jiribam", "lat": 24.8000, "lon": 93.1200}
+      ]
+    },
+    {
+      "name": "Mizoram",
+      "code": "MZ",
+      "center": [23.35, 92.85],
+      "districts": [
+        {"name": "Aizawl", "hq": "Aizawl", "lat": 23.7271, "lon": 92.7176},
+        {"name": "Lunglei", "hq": "Lunglei", "lat": 22.8900, "lon": 92.7300},
+        {"name": "Champhai", "hq": "Champhai", "lat": 23.4600, "lon": 93.3300},
+        {"name": "Serchhip", "hq": "Serchhip", "lat": 23.3000, "lon": 92.8500},
+        {"name": "Kolasib", "hq": "Kolasib", "lat": 24.2200, "lon": 92.6800},
+        {"name": "Mamit", "hq": "Mamit", "lat": 23.9300, "lon": 92.4900},
+        {"name": "Lawngtlai", "hq": "Lawngtlai", "lat": 22.5300, "lon": 92.9000},
+        {"name": "Siaha", "hq": "Siaha", "lat": 22.4900, "lon": 92.9800},
+        {"name": "Khawzawl", "hq": "Khawzawl", "lat": 23.5100, "lon": 93.1800},
+        {"name": "Hnahthial", "hq": "Hnahthial", "lat": 23.0200, "lon": 92.9500},
+        {"name": "Saitual", "hq": "Saitual", "lat": 23.8800, "lon": 92.9800}
+      ]
+    },
+    {
+      "name": "Tripura",
+      "code": "TR",
+      "center": [23.75, 91.65],
+      "districts": [
+        {"name": "West Tripura", "hq": "Agartala", "lat": 23.8315, "lon": 91.2868},
+        {"name": "Sepahijala", "hq": "Bishramganj", "lat": 23.6500, "lon": 91.3200},
+        {"name": "Khowai", "hq": "Khowai", "lat": 24.0700, "lon": 91.6000},
+        {"name": "Gomati", "hq": "Udaipur", "lat": 23.5300, "lon": 91.4800},
+        {"name": "South Tripura", "hq": "Belonia", "lat": 23.2500, "lon": 91.4500},
+        {"name": "Dhalai", "hq": "Ambassa", "lat": 23.9400, "lon": 91.8600},
+        {"name": "Unakoti", "hq": "Kailashahar", "lat": 24.3300, "lon": 92.0200},
+        {"name": "North Tripura", "hq": "Dharmanagar", "lat": 24.3700, "lon": 92.1700}
+      ]
+    },
+    {
+      "name": "West Bengal Hills",
+      "code": "WB",
+      "center": [27.00, 88.35],
+      "districts": [
+        {"name": "Darjeeling", "hq": "Darjeeling", "lat": 27.0410, "lon": 88.2663},
+        {"name": "Kalimpong", "hq": "Kalimpong", "lat": 27.0669, "lon": 88.4685},
+        {"name": "Kurseong", "hq": "Kurseong", "lat": 26.8800, "lon": 88.2800}
+      ]
+    }
+  ]
+}

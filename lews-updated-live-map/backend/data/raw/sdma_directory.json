@@ -1,0 +1,171 @@
+{
+  "checked_on": "2026-11-24",
+  "note": "Compiled from official SDMA / state / district websites, press releases and helpline directories (source_type says which). Numbers change: verify against the linked source before relying on one in an emergency. LEWS never dials these numbers: every call is rerouted to the configured ALERT_PHONE_NUMBER and announces which authority it was meant for.",
+  "national": [
+    {"id": "in-112", "label": "Emergency Response Support System (police / fire / ambulance)", "number": "112",
+     "source": "https://www.meghalaya.gov.in/sites/default/files/press_release/Press_Release_614.pdf", "source_type": "official"},
+    {"id": "in-1078", "label": "NDMA national disaster helpline", "number": "011-1078",
+     "source": "https://www.business-standard.com/article/pti-stories/govt-launches-national-disaster-helpline-1078-115042700931_1.html", "source_type": "press",
+     "note": "launched April 2015"},
+    {"id": "in-ndma-cr", "label": "NDMA control room, New Delhi", "number": "011-26701728",
+     "source": "https://www.ndrf.gov.in/sites/default/files/DISTRESS%20HELPLINE%20H.pdf", "source_type": "official",
+     "note": "older NDRF compilation"}
+  ],
+  "generic": [
+    {"id": "gen-1070", "label": "State Emergency Operation Centre (toll-free, from within the state)", "number": "1070",
+     "source": "https://revenue.tripura.gov.in/node/103", "source_type": "official"},
+    {"id": "gen-1077", "label": "District Emergency Operation Centre (toll-free, from within the district)", "number": "1077",
+     "source": "https://onlineasdma.assam.gov.in/emergency.html", "source_type": "official"}
+  ],
+  "states": {
+    "Assam": {
+      "authority": "Assam State Disaster Management Authority", "short": "ASDMA",
+      "website": "https://asdma.assam.gov.in/", "email": "sdma-assam@gov.in",
+      "address": "Ancillary Block, Janata Bhawan, Dispur, Guwahati 781006",
+      "contacts": [
+        {"id": "as-1070", "label": "State Control Room, Dispur (toll-free)", "number": "1070",
+         "source": "https://onlineasdma.assam.gov.in/emergency.html", "source_type": "official"},
+        {"id": "as-1079", "label": "Disaster Management Services helpline (toll-free)", "number": "1079",
+         "source": "https://onlineasdma.assam.gov.in/emergency.html", "source_type": "official"},
+        {"id": "as-cr1", "label": "State Control Room landline", "number": "0361-2237219",
+         "source": "https://onlineasdma.assam.gov.in/emergency.html", "source_type": "official"},
+        {"id": "as-cr2", "label": "State Control Room landline (2)", "number": "0361-2237460",
+         "source": "https://onlineasdma.assam.gov.in/emergency.html", "source_type": "official"},
+        {"id": "as-ceo", "label": "ASDMA office (CEO)", "number": "0361-2237221",
+         "source": "https://asdma.assam.gov.in/contact-us", "source_type": "official"}
+      ]
+    },
+    "Sikkim": {
+      "authority": "Sikkim State Disaster Management Authority", "short": "SSDMA",
+      "website": "https://sikkim.gov.in/", "email": "ssdma01@gmail.com",
+      "address": "State Emergency Operation Centre, Tashiling Secretariat, Gangtok",
+      "contacts": [
+        {"id": "sk-seoc1", "label": "State Emergency Operation Centre", "number": "03592-201145",
+         "source": "https://www.sentinelassam.com/north-east-india-news/sikkim-news/sikkim-landslide-partially-blocks-teesta-chyakoong-rivers-emergency-helplines-issued", "source_type": "press"},
+        {"id": "sk-seoc2", "label": "State Emergency Operation Centre (2)", "number": "03592-202461",
+         "source": "https://www.sentinelassam.com/north-east-india-news/sikkim-news/sikkim-landslide-partially-blocks-teesta-chyakoong-rivers-emergency-helplines-issued", "source_type": "press"},
+        {"id": "sk-seoc3", "label": "State Emergency Operation Centre (3)", "number": "03592-205256",
+         "source": "https://www.sentinelassam.com/north-east-india-news/sikkim-news/sikkim-landslide-partially-blocks-teesta-chyakoong-rivers-emergency-helplines-issued", "source_type": "press",
+         "note": "an earlier report gave 03592-202256"},
+        {"id": "sk-mob", "label": "SEOC direct (mobile)", "number": "8001553687",
+         "source": "https://theprint.in/india/sikkim-strengthens-disaster-response-with-24x7-emergency-centres-in-all-districts/2629014", "source_type": "press"}
+      ],
+      "districts": {
+        "Gangtok": [{"id": "sk-ddma-gtk", "label": "DDMA Gangtok", "number": "03592-204995",
+                     "source": "https://www.sentinelassam.com/north-east-india-news/sikkim-news/sikkim-landslide-partially-blocks-teesta-chyakoong-rivers-emergency-helplines-issued", "source_type": "press"}],
+        "Mangan": [{"id": "sk-ddma-mgn", "label": "DDMA Mangan", "number": "03592-281007",
+                    "source": "https://www.sentinelassam.com/north-east-india-news/sikkim-news/sikkim-landslide-partially-blocks-teesta-chyakoong-rivers-emergency-helplines-issued", "source_type": "press"}],
+        "Namchi": [{"id": "sk-ddma-nmc", "label": "DDMA Namchi", "number": "03595-263009",
+                    "source": "https://www.sentinelassam.com/north-east-india-news/sikkim-news/sikkim-landslide-partially-blocks-teesta-chyakoong-rivers-emergency-helplines-issued", "source_type": "press"}]
+      }
+    },
+    "Arunachal Pradesh": {
+      "authority": "Arunachal Pradesh State Disaster Management Authority", "short": "APSDMA",
+      "website": "https://arunachalpradesh.gov.in/contact.php", "email": null,
+      "address": "Directorate of Disaster Management, Daying Ering Colony, Itanagar 791111",
+      "contacts": [
+        {"id": "ar-1070", "label": "State Emergency Operation Centre (toll-free)", "number": "1070",
+         "source": "https://www.indiacustomercare.com/disaster-management-department-arunachal-pradesh", "source_type": "directory"},
+        {"id": "ar-seoc1", "label": "State Emergency Operation Centre (mobile)", "number": "9436074396",
+         "source": "https://www.indiacustomercare.com/disaster-management-department-arunachal-pradesh", "source_type": "directory"},
+        {"id": "ar-seoc2", "label": "State Emergency Operation Centre (mobile 2)", "number": "8527891310",
+         "source": "https://www.indiacustomercare.com/disaster-management-department-arunachal-pradesh", "source_type": "directory"},
+        {"id": "ar-scr", "label": "State Control Room", "number": "9436246784",
+         "source": "https://www.indiacustomercare.com/disaster-management-department-arunachal-pradesh", "source_type": "directory"}
+      ]
+    },
+    "Meghalaya": {
+      "authority": "Meghalaya State Disaster Management Authority", "short": "MSDMA",
+      "website": "https://meghalaya.gov.in/helpline", "email": null,
+      "address": "State Emergency Operation Centre, Shillong",
+      "contacts": [
+        {"id": "ml-1070", "label": "State Emergency Operation Centre (toll-free)", "number": "1070",
+         "source": "https://www.meghalaya.gov.in/sites/default/files/press_release/Press_Release_614.pdf", "source_type": "official"},
+        {"id": "ml-help", "label": "SDMA dedicated helpline", "number": "6009924512",
+         "source": "https://www.meghalaya.gov.in/sites/default/files/announcement/Press_Release_DC_WGH.pdf", "source_type": "official",
+         "note": "date of the notice unclear"}
+      ]
+    },
+    "Mizoram": {
+      "authority": "Mizoram State Disaster Management Authority (Dept. of Disaster Management & Rehabilitation)", "short": "MSDMA",
+      "website": "https://www.india.gov.in/notification-mizoram-state-disaster-management-authority", "email": null,
+      "address": "State Emergency Operation Centre, Dte. of DM & R, Chawnpui, Aizawl",
+      "contacts": [
+        {"id": "mz-1070", "label": "State Emergency Operation Centre (toll-free)", "number": "1070",
+         "source": "https://www.indiacustomercare.com/node/15962", "source_type": "directory"},
+        {"id": "mz-seoc", "label": "State Emergency Operation Centre (mobile)", "number": "9366331931",
+         "source": "https://www.indiacustomercare.com/node/15962", "source_type": "directory"},
+        {"id": "mz-dmr", "label": "Disaster Management & Rehabilitation Dept.", "number": "0389-2342520",
+         "source": "https://indiacustomercare.com/disaster-management-and-rehabilitation-dept-mizoram-contact-no", "source_type": "directory"}
+      ]
+    },
+    "Nagaland": {
+      "authority": "Nagaland State Disaster Management Authority", "short": "NSDMA",
+      "website": "https://nsdma.nagaland.gov.in/seoc", "email": "seoc.nsdma@gmail.com",
+      "address": "SEOC, 3rd Floor, Lotha Hoho Ki, Keziekie, Kohima 797001",
+      "contacts": [
+        {"id": "nl-1070", "label": "State Emergency Operation Centre (toll-free)", "number": "1070",
+         "source": "https://nsdma.nagaland.gov.in/seoc", "source_type": "official"},
+        {"id": "nl-seoc1", "label": "State Emergency Operation Centre", "number": "0370-2291122",
+         "source": "https://nsdma.nagaland.gov.in/seoc", "source_type": "official"},
+        {"id": "nl-seoc2", "label": "State Emergency Operation Centre (2)", "number": "0370-2291120",
+         "source": "https://nsdma.nagaland.gov.in/seoc", "source_type": "official"},
+        {"id": "nl-help", "label": "SEOC helpdesk (landslide / flood relief)", "number": "0370-2270129",
+         "source": "https://eastmojo.com/nagaland/2026/07/22/nagaland-issues-helpdesk-numbers-for-landslide-flood-relief/", "source_type": "press"}
+      ],
+      "districts": {
+        "Kohima": [{"id": "nl-deoc-koh", "label": "District EOC Kohima", "number": "0370-2292209",
+                    "source": "https://nsdma.nagaland.gov.in/deoc", "source_type": "official"}]
+      }
+    },
+    "Manipur": {
+      "authority": "Manipur State Disaster Management Authority", "short": "MSDMA",
+      "website": "https://msdma.mn.gov.in/contact_us", "email": null,
+      "address": "SEOC, DC Imphal West Complex, Imphal 795001",
+      "contacts": [
+        {"id": "mn-1070", "label": "State Emergency Operation Centre (toll-free)", "number": "1070",
+         "source": "https://msdma.mn.gov.in/contact_us", "source_type": "official"},
+        {"id": "mn-seoc", "label": "SEOC control room", "number": "0385-2443441",
+         "source": "https://msdma.mn.gov.in/contact_us", "source_type": "official"},
+        {"id": "mn-off", "label": "State-level official", "number": "0385-2449404",
+         "source": "https://msdma.mn.gov.in/contact_us", "source_type": "official"}
+      ],
+      "notes": "MSDMA states that the 112 ERSS line does not handle disaster calls in Manipur: use 1070."
+    },
+    "Tripura": {
+      "authority": "Tripura Disaster Management Authority", "short": "TDMA",
+      "website": "https://tdma.tripura.gov.in/", "email": null,
+      "address": "SEOC, 3rd Floor, New Capital Complex, Kunjaban, Agartala 799006",
+      "contacts": [
+        {"id": "tr-1070", "label": "State Emergency Operation Centre (toll-free)", "number": "1070",
+         "source": "https://revenue.tripura.gov.in/node/103", "source_type": "official"},
+        {"id": "tr-seoc", "label": "SEOC officer-in-charge", "number": "8787314106",
+         "source": "https://tdma.tripura.gov.in/node/123", "source_type": "official"}
+      ]
+    },
+    "West Bengal Hills": {
+      "authority": "West Bengal Disaster Management & Civil Defence Dept. (Darjeeling / Kalimpong DDMA)", "short": "WB DM&CD",
+      "website": "https://darjeeling.gov.in/disaster-management/", "email": "ocdmdarj@gmail.com",
+      "address": "District Disaster Management Control Room, Darjeeling",
+      "contacts": [
+        {"id": "wb-1070", "label": "State Control Room (toll-free)", "number": "1070",
+         "source": "https://darjeeling.gov.in/disaster-management/", "source_type": "official"},
+        {"id": "wb-nabanna", "label": "State Control Room, Nabanna", "number": "033-22143526",
+         "source": "https://darjeeling.gov.in/disaster-management/", "source_type": "official"}
+      ],
+      "districts": {
+        "Darjeeling": [
+          {"id": "wb-ddm-darj", "label": "District Disaster Management Control Room, Darjeeling", "number": "0354-2255749",
+           "source": "https://darjeeling.gov.in/disaster-management/", "source_type": "official"},
+          {"id": "wb-relief-darj", "label": "District Relief Control Room, Darjeeling", "number": "0354-2254305",
+           "source": "https://darjeeling.gov.in/disaster-management/", "source_type": "official"}
+        ],
+        "Kurseong": [
+          {"id": "wb-ddm-krs", "label": "District Disaster Management Control Room, Darjeeling (covers Kurseong)", "number": "0354-2255749",
+           "source": "https://darjeeling.gov.in/disaster-management/", "source_type": "official"}
+        ]
+      },
+      "notes": "No official Kalimpong DDMA number found; use 1077 or the Darjeeling control room."
+    }
+  }
+}

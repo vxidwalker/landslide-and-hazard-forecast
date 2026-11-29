@@ -1,0 +1,28 @@
+========================================================================
+FULL ENRICHED LANDSLIDE REPORT (all inventory lines)
+========================================================================
+Raw inventory lines          : 48,516
+Inventory rows kept          : 48,513
+  primary (with own coords)  : 11,327
+  continuation lines filled  : 37,186
+Empty/unusable skipped       : 0
+Kaggle rows appended         : 2,000
+TOTAL FULL DATASET           : 50,513
+Unique geo + kaggle          : 13,313
+landslide=1 / 0              : 49,513 / 1,000
+
+FEATURES on every inventory row (from Kaggle Landslide=1 + jitter):
+  rainfall_mm, slope_angle_deg, soil_saturation, vegetation_cover,
+  earthquake_activity, proximity_to_water, soil types, material, movement
+
+  rainfall_mm            min= 144.200 mean= 226.208 max= 311.602
+  slope_angle_deg        min=  23.814 mean=  42.268 max=  60.000
+  soil_saturation        min=   0.570 mean=   0.797 max=   1.000
+  vegetation_cover       min=   0.095 mean=   0.298 max=   0.525
+  earthquake_activity    min=   3.803 mean=   5.238 max=   6.809
+  proximity_to_water     min=   0.001 mean=   0.502 max=   1.049
+
+Files:
+  /home/workdir/artifacts/landslide-ews/landslide-early-warning-system/backend/data/processed/landslide_full_enriched.csv
+  /home/workdir/artifacts/landslide-ews/landslide-early-warning-system/backend/data/processed/landslide_unique_enriched.csv
+========================================================================
