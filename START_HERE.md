@@ -9,7 +9,7 @@ This folder was copied on 28 Nov 2026 from `Downloads\lews-fixed-clean-no-leakag
 | `lews-updated-live-map/backend` | The FastAPI backend: ensemble, catalog fatality model, regional forecast, SDMA directory and calls. Also `data/` (raw, processed, models, caches) and `.env` (Twilio and API keys). |
 | `lews-updated-live-map/frontend` | The React app, including `node_modules`. |
 | `EDA/` | Exploratory data analysis of every dataset except the raw and cleaned NASA GLC. Contains `LEWS_EDA_report.pdf` / `.html` (the report), `LEWS_EDA.ipynb` (the notebook with outputs) and `build_eda.py` (run `py -3.13 build_eda.py` to rebuild all three from the current data). |
-| `source-data/` | The NASA Global Landslide Catalog export (CSV) and the Team Yellow EDA report (PDF). |
+| `source-data/` | The GLC dataset export (Global Landslide Catalog, CSV). The Team Yellow EDA report and Landslide Statistical Report are in the folder root. |
 | `dev-tools/scripts/` | Helper scripts written during development. They cover data profiling, API checks and headless-browser screenshots (`cdp_shot.py`, `click_red_dot.py`, `spa_proxy.py`). Most take paths as arguments. |
 | `dev-tools/screenshots/` | Screenshots taken to check the map tabs, the live layers and the SDMA alert panel. |
 | `dev-tools/test-build-proxy3001/` | A production build used only for those screenshots. It expects the API at `127.0.0.1:3001` through `spa_proxy.py`. It is not the app to run. |

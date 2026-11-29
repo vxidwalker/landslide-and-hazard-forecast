@@ -28,8 +28,11 @@ Built during the IDEAS – ISI Kolkata internship (21 Sep – 30 Nov 2026) as an
 | `lews-updated-live-map/backend` | FastAPI app (`app/`), numbered pipeline scripts (`scripts/`), datasets and trained models (`data/`) |
 | `lews-updated-live-map/frontend` | React 18 dashboard (MapLibre, Recharts, Tailwind) |
 | `EDA/` | Exploratory data analysis: notebook, HTML and PDF report, and the script that rebuilds them |
-| `source-data/` | NASA Global Landslide Catalog export and its EDA report |
+| `source-data/` | GLC dataset export (Global Landslide Catalog, 11,033 rows) |
+| Repository root (Team Yellow) | GLC dataset EDA report, Landslide Statistical Report, cleaned GLC CSV, EDA script, notebook and slides |
+| `report-figures/` | Figures and dashboard screenshots used in the project report |
 | `LEWS_Project_Report.pdf` / `.docx` | Internship project report |
+| `LEWS_Internship_Summary.pdf` / `.docx` | Short summary of the internship work |
 | `Run_LEWS.bat` | One-click launcher for Windows |
 
 The detailed technical README is [`lews-updated-live-map/Readme.md`](lews-updated-live-map/Readme.md), and the run guide is [`START_HERE.md`](START_HERE.md).
